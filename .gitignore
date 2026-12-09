@@ -3,3 +3,4 @@ runs/*
 !runs/.gitkeep
 node_modules/
 *.db
+.claude/settings.local.json

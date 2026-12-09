@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "required": ["task_id", "round", "verdict", "issues", "summary"],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "round": { "type": "integer", "minimum": 0 },
+    "verdict": { "enum": ["approve", "changes_requested"] },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "severity", "file", "line", "summary", "why", "fix"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "severity": { "enum": ["blocker", "suggestion", "nit"] },
+          "file": { "type": "string" },
+          "line": { "type": ["integer", "null"] },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 300 },
+          "why": { "type": "string" },
+          "fix": { "type": "string" }
+        }
+      }
+    },
+    "summary": { "type": "string" }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": ["task_id", "round", "status", "command", "exit_code", "duration_ms", "tests_total", "tests_pass", "tests_fail", "commit", "changed_files", "scope_violations", "test_files_changed", "suite", "log_tail"],
+  "properties": {
+    "task_id": { "type": "string" },
+    "round": { "type": "integer", "minimum": 0 },
+    "status": { "enum": ["green", "red", "error"] },
+    "command": { "type": "string" },
+    "exit_code": { "type": "integer" },
+    "duration_ms": { "type": "integer" },
+    "tests_total": { "type": ["integer", "null"] },
+    "tests_pass": { "type": ["integer", "null"] },
+    "tests_fail": { "type": ["integer", "null"] },
+    "commit": { "type": "string" },
+    "changed_files": { "type": "array", "items": { "type": "string" } },
+    "scope_violations": { "type": "array", "items": { "type": "string" } },
+    "test_files_changed": { "type": "boolean" },
+    "suite": { "type": "object", "required": ["exit_code", "pass", "fail"] },
+    "log_tail": { "type": "string", "maxLength": 4096 }
+  }
+}

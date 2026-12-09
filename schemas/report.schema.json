@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": ["run_id", "spec", "mode", "verdict", "base_commit", "head_commit", "tasks", "final_suite", "totals", "escalations", "untagged_tool_events", "bad_lines"],
+  "properties": {
+    "run_id": { "type": "string" },
+    "spec": { "type": "string" },
+    "mode": { "enum": ["factory", "single"] },
+    "verdict": { "enum": ["READY", "NEEDS WORK", "FAILED", "ESCALATED"] },
+    "base_commit": { "type": "string" },
+    "head_commit": { "type": "string" },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "wave", "status", "rounds", "review_issues", "tests", "tokens", "agents"],
+        "properties": { "status": { "enum": ["merged", "escalated", "reverted", "merge_conflict", "blocked", "planned", "building", "fixing", "reviewing", "green"] } }
+      }
+    },
+    "final_suite": { "type": "object", "required": ["exit_code", "pass", "fail"] },
+    "totals": { "type": "object", "required": ["wall_ms", "tokens", "fix_rounds", "review_issues"] },
+    "escalations": { "type": "array" },
+    "untagged_tool_events": { "type": "integer" },
+    "bad_lines": { "type": "integer" }
+  }
+}

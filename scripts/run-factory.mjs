@@ -6,7 +6,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-export const FACTORY_TOOLS = ['Agent', 'Read', 'Glob', 'Grep', 'Write(runs/**)', 'Write(.worktrees/**)', 'Edit(.worktrees/**)', 'Bash(node:*)', 'Bash(cd:*)'];
+// Path rules must be Edit(...): Claude Code ignores Write(path) rules; Edit rules cover every file-writing tool.
+export const FACTORY_TOOLS = ['Agent', 'Read', 'Glob', 'Grep', 'Edit(runs/**)', 'Edit(.worktrees/**)', 'Bash(node:*)', 'Bash(cd:*)'];
 // Same flags for every headless run: project settings only (no user plugins/hooks), no MCP servers.
 export const BASE_FLAGS = ['--output-format', 'json', '--setting-sources', 'project,local', '--strict-mcp-config'];
 

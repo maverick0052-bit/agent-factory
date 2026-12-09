@@ -77,7 +77,7 @@ function runOnce(spec, mode, rep) {
   // Post-hoc review: same reviewer, same model, for both modes. Not counted in the run's cost.
   const mout = path.join(runDir, 'measure-review.json').replace(/\\/g, '/');
   const mr = runClaude(`Brief: ${path.join(ws, 'specs', sf).replace(/\\/g, '/')} (the spec is the task). Diff: ${path.join(runDir, 'final.patch').replace(/\\/g, '/')}. Test result: none. Round: 0. Use task_id "final". Write your JSON to: ${mout}`,
-    { cwd: ws, model, budget: BUDGET.review, tools: ['Read', 'Glob', 'Grep', 'Write(runs/**)'], extra: ['--agent', 'factory-reviewer'], timeoutMin: 20 });
+    { cwd: ws, model, budget: BUDGET.review, tools: ['Read', 'Glob', 'Grep', 'Edit(runs/**)'], extra: ['--agent', 'factory-reviewer'], timeoutMin: 20 });
   let review = null; try { review = readJson(mout); } catch { /* recorded as null */ }
   const valid = review && !validate(loadSchema('review'), review).length;
   rec.posthoc_review = valid ? { verdict: review.verdict, ...['blocker', 'suggestion', 'nit'].reduce((a, s) => ({ ...a, [s]: review.issues.filter(i => i.severity === s).length }), {}) } : { error: 'no valid review', cost_usd: mr.result?.total_cost_usd ?? null };

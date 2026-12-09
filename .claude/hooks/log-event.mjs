@@ -22,8 +22,7 @@ try {
       emit(run, 'tool.call', { ...who, task_id, tool: i.tool_name, data: { target, ms: i.duration_ms ?? null } });
       if (i.tool_name === 'Agent') {
         // Link the spawned agent to its task so its start/stop events can be attributed.
-        const m = /agentId:?\s*\\?"?([a-z0-9]{8,})/i.exec(JSON.stringify(i.tool_response || ''));
-        emit(run, 'agent.spawn', { task_id, data: { spawned_agent_id: m ? m[1] : null, subagent_type: ti.subagent_type || null, description: String(ti.description || '').slice(0, 120) } });
+        emit(run, 'agent.spawn', { task_id, data: { spawned_agent_id: i.tool_response?.agentId ?? null, subagent_type: ti.subagent_type || null, description: String(ti.description || '').slice(0, 120) } });
       }
       const f = norm(ti.file_path || '');
       const kind = /\/runs\/[^/]+\/(review|monitor|plan)(-[^/]*)?\.json$/.exec(f)?.[1];

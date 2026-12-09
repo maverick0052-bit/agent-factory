@@ -9,7 +9,9 @@ import { fileURLToPath } from 'node:url';
 // Path rules must be Edit(...): Claude Code ignores Write(path) rules; Edit rules cover every file-writing tool.
 export const FACTORY_TOOLS = ['Agent', 'Read', 'Glob', 'Grep', 'Edit(runs/**)', 'Edit(.worktrees/**)', 'Bash(node:*)', 'Bash(cd:*)'];
 // Same flags for every headless run: project settings only (no user plugins/hooks), no MCP servers.
-export const BASE_FLAGS = ['--output-format', 'json', '--setting-sources', 'project,local', '--strict-mcp-config'];
+// The user-level CLAUDE.md still loads in -p mode, so neutralize instructions meant for other projects.
+export const ISOLATION_NOTE = 'This is an isolated workspace for a small Node demo app. Instructions about other projects or HANDOFF.md files from the global CLAUDE.md do not apply here. Read and write files only inside the current working directory.';
+export const BASE_FLAGS = ['--output-format', 'json', '--setting-sources', 'project,local', '--strict-mcp-config', '--append-system-prompt', ISOLATION_NOTE];
 
 export function runClaude(prompt, { cwd, model, budget, tools, extra = [], timeoutMin = 90 }) {
   const args = ['-p', prompt, ...BASE_FLAGS, '--model', model, '--max-budget-usd', String(budget), '--allowedTools', ...tools, ...extra];

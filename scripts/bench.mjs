@@ -17,7 +17,7 @@ const model = opt('--model', 'sonnet');
 const work = path.resolve(opt('--work', path.join(ROOT, '..', 'agent-factory-bench')));
 const RESULTS = path.join(ROOT, 'results');
 const EXCLUDE = [/^bench\//, /^results\//, /^docs\//, /^(CLAUDE|HANDOFF|DECISIONS|MORNING|README|SETUP)\.md$/, /^\.claude\/settings\.local\.json$/];
-const SINGLE_TOOLS = ['Read', 'Glob', 'Grep', 'Edit', 'Write', 'Bash(node:*)', 'Bash(cd:*)'];
+const SINGLE_TOOLS = ['Read', 'Glob', 'Grep', 'Edit(demo-app/**)', 'Bash(node:*)', 'Bash(cd:*)'];
 const BUDGET = { single: 6, factory: 15, review: 3 };
 
 const specFile = id => fs.readdirSync(path.join(ROOT, 'specs')).find(f => f.startsWith(id + '-'));

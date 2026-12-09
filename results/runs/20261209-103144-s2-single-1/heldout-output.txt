@@ -1,0 +1,14 @@
+✔ S2 list returns links oldest first with total (37.8624ms)
+✔ S2 list limit, offset, default 20, offset past end (25.6677ms)
+✔ S2 list rejects bad limit and offset (5.7303ms)
+✔ S2 delete existing -> 204 then 404; unknown -> 404 (6.0602ms)
+✔ S2 patch changes url only (5.6422ms)
+✔ S2 patch errors: invalid url, invalid json, unknown code (4.4293ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155.8184

@@ -1,0 +1,14 @@
+✔ S3 new link has 0 clicks and null last_clicked_at (31.79ms)
+✔ S3 redirects count clicks and set last_clicked_at (9.1297ms)
+✔ S3 clicks are per link (6.129ms)
+✔ S3 unknown code stats -> 404 (2.7823ms)
+✔ S3 GET /api/links/:code keeps its shape (4.5954ms)
+✔ S3 opens a database created by the old version (16.3709ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.3679

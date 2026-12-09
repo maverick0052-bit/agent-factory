@@ -1,0 +1,30 @@
+{
+  "task_id": "auth-errors-requestid",
+  "round": 0,
+  "status": "green",
+  "command": "node --test demo-app/test/s5.test.mjs",
+  "exit_code": 0,
+  "duration_ms": 351,
+  "tests_total": 10,
+  "tests_pass": 10,
+  "tests_fail": 0,
+  "commit": "2f8e91b1a87fddfa1e91611fbd7d0dc88b4be6d3",
+  "changed_files": [
+    "demo-app/server.mjs",
+    "demo-app/src/app.mjs",
+    "demo-app/src/http.mjs",
+    "demo-app/src/routes/create.mjs",
+    "demo-app/src/routes/get-link.mjs",
+    "demo-app/test/helpers.mjs",
+    "demo-app/test/links.test.mjs",
+    "demo-app/test/s5.test.mjs"
+  ],
+  "scope_violations": [],
+  "test_files_changed": true,
+  "suite": {
+    "exit_code": 0,
+    "pass": 16,
+    "fail": 0
+  },
+  "log_tail": ""
+}

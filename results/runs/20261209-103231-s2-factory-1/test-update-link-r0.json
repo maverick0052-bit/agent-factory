@@ -1,0 +1,24 @@
+{
+  "task_id": "update-link",
+  "round": 0,
+  "status": "green",
+  "command": "node --test demo-app/test/update-link.test.mjs",
+  "exit_code": 0,
+  "duration_ms": 564,
+  "tests_total": 5,
+  "tests_pass": 5,
+  "tests_fail": 0,
+  "commit": "3b493385ee6489541a84f322c77eef51ed4bc64f",
+  "changed_files": [
+    "demo-app/src/routes/update-link.mjs",
+    "demo-app/test/update-link.test.mjs"
+  ],
+  "scope_violations": [],
+  "test_files_changed": true,
+  "suite": {
+    "exit_code": 0,
+    "pass": 11,
+    "fail": 0
+  },
+  "log_tail": ""
+}

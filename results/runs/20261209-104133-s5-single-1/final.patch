@@ -1,0 +1,280 @@
+diff --git a/demo-app/server.mjs b/demo-app/server.mjs
+index f35e65c..233e763 100644
+--- a/demo-app/server.mjs
++++ b/demo-app/server.mjs
+@@ -3,4 +3,4 @@ import { openDb } from './src/db.mjs';
+ import { createApp } from './src/app.mjs';
+ 
+ const port = Number(process.env.PORT) || 3000;
+-http.createServer(await createApp(openDb(process.env.DB_FILE || 'links.db'))).listen(port, () => console.log(`listening on http://localhost:${port}`));
++http.createServer(await createApp(openDb(process.env.DB_FILE || 'links.db'), { apiKey: process.env.API_KEY })).listen(port, () => console.log(`listening on http://localhost:${port}`));
+diff --git a/demo-app/src/app.mjs b/demo-app/src/app.mjs
+index 631d1a6..bcdbe92 100644
+--- a/demo-app/src/app.mjs
++++ b/demo-app/src/app.mjs
+@@ -1,19 +1,29 @@
++import crypto from 'node:crypto';
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+-import { json, HttpError } from './http.mjs';
++import { sendError, HttpError } from './http.mjs';
+ 
+ const routesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'routes');
++const digest = s => crypto.createHash('sha256').update(String(s)).digest();
+ 
+ // Every file in src/routes default-exports { method, path, handler }. ':name' path segments become ctx.params.name.
+-export async function createApp(db) {
++// options.apiKey (non-empty string): /api/ requests must send a matching x-api-key header.
++export async function createApp(db, options = {}) {
++  const apiKey = typeof options?.apiKey === 'string' && options.apiKey !== '' ? options.apiKey : null;
+   const routes = [];
+   for (const f of fs.readdirSync(routesDir).filter(f => f.endsWith('.mjs')).sort()) {
+     routes.push((await import(pathToFileURL(path.join(routesDir, f)))).default);
+   }
+   return async function handle(req, res) {
++    const sent = req.headers['x-request-id'];
++    res.setHeader('x-request-id', typeof sent === 'string' && /^[A-Za-z0-9-]{1,128}$/.test(sent) ? sent : crypto.randomUUID());
+     try {
+       const url = new URL(req.url, 'http://localhost');
++      if (apiKey && url.pathname.startsWith('/api/')) {
++        const given = req.headers['x-api-key'];
++        if (typeof given !== 'string' || !crypto.timingSafeEqual(digest(given), digest(apiKey))) throw new HttpError(401, 'unauthorized');
++      }
+       const parts = url.pathname.split('/');
+       for (const r of routes) {
+         const rp = r.path.split('/');
+@@ -22,11 +32,11 @@ export async function createApp(db) {
+         if (!rp.every((s, i) => s.startsWith(':') ? (params[s.slice(1)] = decodeURIComponent(parts[i]), true) : s === parts[i])) continue;
+         return await r.handler({ req, res, db, params, query: url.searchParams });
+       }
+-      json(res, 404, { error: 'not_found' });
++      sendError(res, 404, 'not_found');
+     } catch (e) {
+-      if (e instanceof HttpError) return json(res, e.status, { error: e.code });
++      if (e instanceof HttpError) return sendError(res, e.status, e.code, e.message);
+       console.error(e);
+-      json(res, 500, { error: 'internal' });
++      sendError(res, 500, 'internal');
+     }
+   };
+ }
+diff --git a/demo-app/src/http.mjs b/demo-app/src/http.mjs
+index c3c4a80..8ac171c 100644
+--- a/demo-app/src/http.mjs
++++ b/demo-app/src/http.mjs
+@@ -3,9 +3,26 @@ export function json(res, status, body) {
+   res.end(JSON.stringify(body));
+ }
+ 
++const MESSAGES = {
++  not_found: 'The requested resource was not found.',
++  invalid_url: 'The url must be a valid http or https URL.',
++  invalid_json: 'The request body is not valid JSON.',
++  unauthorized: 'A valid x-api-key header is required.',
++  internal: 'An internal error occurred.',
++};
++
++// Sends the one error format: {"error": {"code", "message"}}.
++export function sendError(res, status, code, message = MESSAGES[code] || 'An error occurred.') {
++  json(res, status, { error: { code, message } });
++}
++
+ // An error a route can throw to answer with a client error instead of a 500.
+ export class HttpError extends Error {
+-  constructor(status, code) { super(code); this.status = status; this.code = code; }
++  constructor(status, code, message) {
++    super(message || MESSAGES[code] || code);
++    this.status = status;
++    this.code = code;
++  }
+ }
+ 
+ export async function readJson(req) {
+diff --git a/demo-app/src/routes/create.mjs b/demo-app/src/routes/create.mjs
+index 7723fd3..2a95be1 100644
+--- a/demo-app/src/routes/create.mjs
++++ b/demo-app/src/routes/create.mjs
+@@ -1,5 +1,5 @@
+ import crypto from 'node:crypto';
+-import { json, readJson } from '../http.mjs';
++import { json, sendError, readJson } from '../http.mjs';
+ import { isValidUrl } from '../validate.mjs';
+ 
+ const ALPHABET = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+@@ -10,7 +10,7 @@ export default {
+   path: '/api/links',
+   async handler({ req, res, db }) {
+     const body = await readJson(req);
+-    if (!isValidUrl(body?.url)) return json(res, 400, { error: 'invalid_url' });
++    if (!isValidUrl(body?.url)) return sendError(res, 400, 'invalid_url');
+     const insert = db.prepare('INSERT INTO links (code, url) VALUES (?, ?) RETURNING code, url, created_at');
+     for (let i = 0; i < 5; i++) {
+       try {
+diff --git a/demo-app/src/routes/get-link.mjs b/demo-app/src/routes/get-link.mjs
+index 59686e1..094cc4c 100644
+--- a/demo-app/src/routes/get-link.mjs
++++ b/demo-app/src/routes/get-link.mjs
+@@ -1,11 +1,11 @@
+-import { json } from '../http.mjs';
++import { json, sendError } from '../http.mjs';
+ 
+ export default {
+   method: 'GET',
+   path: '/api/links/:code',
+   handler({ res, db, params }) {
+     const row = db.prepare('SELECT code, url, created_at FROM links WHERE code = ?').get(params.code);
+-    if (!row) return json(res, 404, { error: 'not_found' });
++    if (!row) return sendError(res, 404, 'not_found');
+     json(res, 200, row);
+   },
+ };
+diff --git a/demo-app/src/routes/redirect.mjs b/demo-app/src/routes/redirect.mjs
+index 63dcb1c..b2dca47 100644
+--- a/demo-app/src/routes/redirect.mjs
++++ b/demo-app/src/routes/redirect.mjs
+@@ -1,8 +1,11 @@
++import { sendError } from '../http.mjs';
++
+ export default {
+   method: 'GET',
+   path: '/r/:code',
+   handler({ res, db, params }) {
+     const row = db.prepare('SELECT url FROM links WHERE code = ?').get(params.code);
++    if (!row) return sendError(res, 404, 'not_found');
+     res.writeHead(302, { location: row.url });
+     res.end();
+   },
+diff --git a/demo-app/test/helpers.mjs b/demo-app/test/helpers.mjs
+index c8ab05c..aa99d39 100644
+--- a/demo-app/test/helpers.mjs
++++ b/demo-app/test/helpers.mjs
+@@ -3,8 +3,8 @@ import { openDb } from '../src/db.mjs';
+ import { createApp } from '../src/app.mjs';
+ 
+ // Starts the app on a random port with an in-memory database.
+-export async function start(db = openDb()) {
+-  const server = http.createServer(await createApp(db));
++export async function start(db = openDb(), options) {
++  const server = http.createServer(await createApp(db, options));
+   await new Promise(r => server.listen(0, '127.0.0.1', r));
+   const base = `http://127.0.0.1:${server.address().port}`;
+   const api = (path, opts = {}) => fetch(base + path, { redirect: 'manual', ...opts,
+diff --git a/demo-app/test/links.test.mjs b/demo-app/test/links.test.mjs
+index 8ac0933..ffdace8 100644
+--- a/demo-app/test/links.test.mjs
++++ b/demo-app/test/links.test.mjs
+@@ -6,6 +6,14 @@ import { isValidUrl } from '../src/validate.mjs';
+ const app = await start();
+ after(app.close);
+ 
++async function assertError(r, code) {
++  const b = await r.json();
++  assert.deepEqual(Object.keys(b), ['error']);
++  assert.equal(b.error.code, code);
++  assert.equal(typeof b.error.message, 'string');
++  assert.ok(b.error.message.length > 0);
++}
++
+ test('POST /api/links creates a short link', async () => {
+   const r = await app.api('/api/links', { method: 'POST', json: { url: 'https://example.com/a' } });
+   assert.equal(r.status, 201);
+@@ -20,11 +28,11 @@ test('POST /api/links rejects bad input', async () => {
+   for (const json of [{ url: 'ftp://x.org' }, { url: 'not a url' }, {}, { url: 5 }]) {
+     const r = await app.api('/api/links', { method: 'POST', json });
+     assert.equal(r.status, 400, JSON.stringify(json));
+-    assert.deepEqual(await r.json(), { error: 'invalid_url' });
++    await assertError(r, 'invalid_url');
+   }
+   const r = await app.api('/api/links', { method: 'POST', body: '{nope' });
+   assert.equal(r.status, 400);
+-  assert.deepEqual(await r.json(), { error: 'invalid_json' });
++  await assertError(r, 'invalid_json');
+ });
+ 
+ test('GET /api/links/:code returns the link or 404', async () => {
+@@ -34,7 +42,7 @@ test('GET /api/links/:code returns the link or 404', async () => {
+   assert.equal((await r.json()).url, 'http://example.org');
+   const m = await app.api('/api/links/zzzzzz');
+   assert.equal(m.status, 404);
+-  assert.deepEqual(await m.json(), { error: 'not_found' });
++  await assertError(m, 'not_found');
+ });
+ 
+ test('GET /r/:code redirects to the long URL', async () => {
+@@ -47,7 +55,66 @@ test('GET /r/:code redirects to the long URL', async () => {
+ test('unknown route is a JSON 404', async () => {
+   const r = await app.api('/nope');
+   assert.equal(r.status, 404);
+-  assert.deepEqual(await r.json(), { error: 'not_found' });
++  await assertError(r, 'not_found');
++});
++
++test('unknown /r/:code is a 404 in the error format', async () => {
++  const r = await app.api('/r/zzzzzz');
++  assert.equal(r.status, 404);
++  await assertError(r, 'not_found');
++});
++
++test('500 handler uses the error format', async () => {
++  const broken = await start({ prepare() { throw new Error('boom'); } });
++  const orig = console.error; console.error = () => {};
++  try {
++    const r = await broken.api('/api/links/abc');
++    assert.equal(r.status, 500);
++    await assertError(r, 'internal');
++    assert.ok(r.headers.get('x-request-id'));
++  } finally { console.error = orig; await broken.close(); }
++});
++
++test('API key is enforced on /api/ only when configured', async () => {
++  const keyed = await start(undefined, { apiKey: 'secret' });
++  try {
++    for (const headers of [{}, { 'x-api-key': 'wrong' }]) {
++      const r = await keyed.api('/api/links', { method: 'POST', json: { url: 'https://a.b' }, headers });
++      assert.equal(r.status, 401);
++      await assertError(r, 'unauthorized');
++    }
++    assert.equal((await keyed.api('/api/links/zzzzzz')).status, 401);
++    const ok = await keyed.api('/api/links', { method: 'POST', json: { url: 'https://a.b' }, headers: { 'x-api-key': 'secret' } });
++    assert.equal(ok.status, 201);
++    const { code } = await ok.json();
++    assert.equal((await keyed.api(`/api/links/${code}`, { headers: { 'x-api-key': 'secret' } })).status, 200);
++    assert.equal((await keyed.api(`/r/${code}`)).status, 302); // public
++  } finally { await keyed.close(); }
++  const empty = await start(undefined, { apiKey: '' });
++  try { assert.equal((await empty.api('/api/links/zzzzzz')).status, 404); } finally { await empty.close(); }
++});
++
++test('x-request-id is echoed or generated on every response', async () => {
++  const { code } = await (await app.api('/api/links', { method: 'POST', json: { url: 'https://example.com/id' } })).json();
++  const echoed = await app.api('/nope', { headers: { 'x-request-id': 'abc-123' } });
++  assert.equal(echoed.headers.get('x-request-id'), 'abc-123');
++  const redirect = await app.api(`/r/${code}`, { headers: { 'x-request-id': 'r-1' } });
++  assert.equal(redirect.headers.get('x-request-id'), 'r-1');
++  const a = await app.api(`/api/links/${code}`);
++  const b = await app.api(`/api/links/${code}`);
++  assert.ok(a.headers.get('x-request-id'));
++  assert.notEqual(a.headers.get('x-request-id'), b.headers.get('x-request-id'));
++  for (const bad of ['bad id!', 'x'.repeat(129)]) {
++    const r = await app.api('/nope', { headers: { 'x-request-id': bad } });
++    assert.notEqual(r.headers.get('x-request-id'), bad);
++    assert.ok(r.headers.get('x-request-id'));
++  }
++  const keyed = await start(undefined, { apiKey: 'k' });
++  try {
++    const r = await keyed.api('/api/links/x', { headers: { 'x-request-id': 'u-1' } });
++    assert.equal(r.status, 401);
++    assert.equal(r.headers.get('x-request-id'), 'u-1');
++  } finally { await keyed.close(); }
+ });
+ 
+ test('isValidUrl', () => {
+diff --git a/runs/CURRENT b/runs/CURRENT
+new file mode 100644
+index 0000000..bd91ebe
+--- /dev/null
++++ b/runs/CURRENT
+@@ -0,0 +1 @@
++20261209-104133-s5-single-1
+\ No newline at end of file

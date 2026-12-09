@@ -1,0 +1,29 @@
+{
+  "task_id": "link-expiry",
+  "round": 1,
+  "status": "green",
+  "command": "node --test demo-app/test/expiry.test.mjs",
+  "exit_code": 0,
+  "duration_ms": 384,
+  "tests_total": 9,
+  "tests_pass": 9,
+  "tests_fail": 0,
+  "commit": "abda572a82fc235b9e3bcbbcf08e6a5b1236a7c3",
+  "changed_files": [
+    "demo-app/src/app.mjs",
+    "demo-app/src/db.mjs",
+    "demo-app/src/routes/create.mjs",
+    "demo-app/src/routes/get-link.mjs",
+    "demo-app/src/routes/redirect.mjs",
+    "demo-app/test/expiry.test.mjs",
+    "demo-app/test/helpers.mjs"
+  ],
+  "scope_violations": [],
+  "test_files_changed": true,
+  "suite": {
+    "exit_code": 0,
+    "pass": 15,
+    "fail": 0
+  },
+  "log_tail": ""
+}

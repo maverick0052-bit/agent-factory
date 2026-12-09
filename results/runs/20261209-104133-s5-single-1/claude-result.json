@@ -1,0 +1,210 @@
+{
+  "duration_api_ms": 59551,
+  "stop_reason": "end_turn",
+  "session_id": "383b264d-18c0-4d0a-a203-0e7f0684accb",
+  "total_cost_usd": 0.23802299999999998,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 26879,
+    "cache_read_input_tokens": 241824,
+    "output_tokens": 10616,
+    "output_tokens_details": {
+      "thinking_tokens": 364
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26879,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 495,
+        "cache_read_input_tokens": 49265,
+        "cache_creation_input_tokens": 444,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 444
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 1251,
+      "outputTokens": 23,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0001366,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 10616,
+      "cacheReadInputTokens": 241824,
+      "cacheCreationInputTokens": 26879,
+      "webSearchRequests": 0,
+      "costUSD": 0.2378864,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 364,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26879,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01QaRaqELhpuozbY93ZvHtUY",
+      "tool_input": {
+        "command": "cd demo-app; for f in src/*.mjs src/routes/*.mjs server.mjs test/*.mjs; do echo \"=== $f\"; cat $f; done"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01FU1tWV1KZRqFGRUiHB8nEz",
+      "tool_input": {
+        "command": "cd demo-app && python - <<'EOF'\nimport re\ndef sub(p,a,b):\n    s=open(p).read(); assert a in s,(p,a); open(p,'w').write(s.replace(a,b))\nsub('src/http.mjs',\"\"\"export function json(res, status, body) {\n  res.writeHead(status, { 'content-type': 'application/json' });\n  res.end(JSON.stringify(body));\n}\n\"\"\",\"\"\"export function json(res, status, body) {\n  res.writeHead(status, { 'content-type': 'application/json' });\n  res.end(JSON.stringify(body));\n}\n\nconst MESSAGES = {\n  not_found: 'The requested resource was not found.',\n  invalid_url: 'The url must be a valid http or https URL.',\n  invalid_json: 'The request body is not valid JSON.',\n  unauthorized: 'A valid x-api-key header is required.',\n  internal: 'An internal error occurred.',\n};\n\n// Sends the one error format: {\"error\": {\"code\", \"message\"}}.\nexport function sendError(res, status, code, message = MESSAGES[code] || 'An error occurred.') {\n  json(res, status, { error: { code, message } });\n}\n\"\"\")\nsub('src/http.mjs',\"constructor(status, code) { super(code); this.status = status; this.code = code; }\",\"constructor(status, code, message) { super(code); this.status = status; this.code = code; this.message = message || MESSAGES[code] || code; }\")\nsub('src/app.mjs',\"import { json, HttpError }\",\"import crypto from 'node:crypto';\\nimport { sendError, HttpError }\")\nsub('src/app.mjs',\"createApp(db) {\",\"createApp(db, options = {}) {\\n  const apiKey = typeof options?.apiKey === 'string' && options.apiKey !== '' ? options.apiKey : null;\")\nsub('src/app.mjs',\"\"\"    try {\n      const url\"\"\",\"\"\"    const sent = req.headers['x-request-id'];\n    res.setHeader('x-request-id', typeof sent === 'string' && /^[A-Za-z0-9-]{1,128}$/.test(sent) ? sent : crypto.randomUUID());\n    try {\n      const url\"\"\")\nsub('src/app.mjs',\"      const parts\",\"\"\"      if (apiKey && url.pathname.startsWith('/api/')) {\n        const given = req.headers['x-api-key'];\n        const h = s => crypto.createHash('sha256').update(String(s)).digest();\n        if (typeof given !== 'string' || !crypto.timingSafeEqual(h(given), h(apiKey))) throw new HttpError(401, 'unauthorized');\n      }\n      const parts\"\"\")\nsub('src/app.mjs',\"json(res, 404, { error: 'not_found' });\",\"sendError(res, 404, 'not_found');\")\nsub('src/app.mjs',\"json(res, e.status, { error: e.code })\",\"sendError(res, e.status, e.code, e.message)\")\nsub('src/app.mjs',\"json(res, 500, { error: 'internal' })\",\"sendError(res, 500, 'internal')\")\nsub('src/routes/create.mjs',\"import { json, readJson }\",\"import { json, sendError, readJson }\")\nsub('src/routes/create.mjs',\"json(res, 400, { error: 'invalid_url' })\",\"sendError(res, 400, 'invalid_url')\")\nsub('src/routes/get-link.mjs',\"import { json }\",\"import { json, sendError }\")\nsub('src/routes/get-link.mjs',\"json(res, 404, { error: 'not_found' })\",\"sendError(res, 404, 'not_found')\")\nsub('src/routes/redirect.mjs',\"export default\",\"import { sendError } from '../http.mjs';\\n\\nexport default\")\nsub('src/routes/redirect.mjs',\"    res.writeHead(302\",\"    if (!row) return sendError(res, 404, 'not_found');\\n    res.writeHead(302\")\nsub('server.mjs',\"openDb(process.env.DB_FILE || 'links.db'))\",\"openDb(process.env.DB_FILE || 'links.db'), { apiKey: process.env.API_KEY })\")\nsub('test/helpers.mjs',\"start(db = openDb()) {\",\"start(db = openDb(), options) {\")\nsub('test/helpers.mjs',\"createApp(db)\",\"createApp(db, options)\")\nt='test/links.test.mjs'\nsub(t,\"assert.deepEqual(await r.json(), { error: 'invalid_url' });\",\"await assertError(r, 'invalid_url');\")\nsub(t,\"assert.deepEqual(await r.json(), { error: 'invalid_json' });\",\"await assertError(r, 'invalid_json');\")\nsub(t,\"assert.deepEqual(await m.json(), { error: 'not_found' });\",\"await assertError(m, 'not_found');\")\nsub(t,\"assert.deepEqual(await r.json(), { error: 'not_found' });\",\"await assertError(r, 'not_found');\")\nsub(t,\"after(app.close);\",\"\"\"after(app.close);\n\nasync function assertError(r, code) {\n  const b = await r.json();\n  assert.deepEqual(Object.keys(b), ['error']);\n  assert.equal(b.error.code, code);\n  assert.equal(typeof b.error.message, 'string');\n  assert.ok(b.error.message.length > 0);\n}\"\"\")\nopen(t,'a').write(\"\"\"\ntest('unknown /r/:code is a 404 in the error format', async () => {\n  const r = await app.api('/r/zzzzzz');\n  assert.equal(r.status, 404);\n  await assertError(r, 'not_found');\n});\n\ntest('500 handler uses the error format', async () => {\n  const broken = await start({ prepare() { throw new Error('boom'); } });\n  const orig = console.error; console.error = () => {};\n  try {\n    const r = await broken.api('/api/links/abc');\n    assert.equal(r.status, 500);\n    await assertError(r, 'internal');\n    assert.ok(r.headers.get('x-request-id'));\n  } finally { console.error = orig; await broken.close(); }\n});\n\ntest('API key is enforced on /api/ only when configured', async () => {\n  const keyed = await start(undefined, { apiKey: 'secret' });\n  try {\n    for (const headers of [{}, { 'x-api-key': 'wrong' }]) {\n      const r = await keyed.api('/api/links', { method: 'POST', json: { url: 'https://a.b' }, headers });\n      assert.equal(r.status, 401);\n      await assertError(r, 'unauthorized');\n    }\n    assert.equal((await keyed.api('/api/links/zzzzzz')).status, 401);\n    const ok = await keyed.api('/api/links', { method: 'POST', json: { url: 'https://a.b' }, headers: { 'x-api-key': 'secret' } });\n    assert.equal(ok.status, 201);\n    const { code } = await ok.json();\n    assert.equal((await keyed.api(`/api/links/${code}`, { headers: { 'x-api-key': 'secret' } })).status, 200);\n    assert.equal((await keyed.api(`/r/${code}`)).status, 302); // public\n  } finally { await keyed.close(); }\n  const empty = await start(undefined, { apiKey: '' });\n  try { assert.equal((await empty.api('/api/links/zzzzzz')).status, 404); } finally { await empty.close(); }\n});\n\ntest('x-request-id is echoed or generated on every response', async () => {\n  const { code } = await (await app.api('/api/links', { method: 'POST', json: { url: 'https://example.com/id' } })).json();\n  const echoed = await app.api('/nope', { headers: { 'x-request-id': 'abc-123' } });\n  assert.equal(echoed.headers.get('x-request-id'), 'abc-123');\n  const redirect = await app.api(`/r/${code}`, { headers: { 'x-request-id': 'r-1' } });\n  assert.equal(redirect.headers.get('x-request-id'), 'r-1');\n  const a = await app.api(`/api/links/${code}`);\n  const b = await app.api(`/api/links/${code}`);\n  assert.ok(a.headers.get('x-request-id'));\n  assert.notEqual(a.headers.get('x-request-id'), b.headers.get('x-request-id'));\n  for (const bad of ['bad id!', 'x'.repeat(129)]) {\n    const r = await app.api('/nope', { headers: { 'x-request-id': bad } });\n    assert.notEqual(r.headers.get('x-request-id'), bad);\n    assert.ok(r.headers.get('x-request-id'));\n  }\n  const keyed = await start(undefined, { apiKey: 'k' });\n  try {\n    const r = await keyed.api('/api/links/x', { headers: { 'x-request-id': 'u-1' } });\n    assert.equal(r.status, 401);\n    assert.equal(r.headers.get('x-request-id'), 'u-1');\n  } finally { await keyed.close(); }\n});\n\"\"\")\nEOF\ncd .. && node --test demo-app/test/ 2>&1 | tail -15"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 28,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "All three parts of the spec are implemented, and `node --test demo-app/test/` passes (10 of 10). I didn't update `HANDOFF.md`, because the instructions say to read only inside this working directory.\n\n- **API key:** `createApp(db, options)` takes an optional `apiKey`. When it is a non-empty string, every `/api/*` request needs a matching `x-api-key` header, or it gets a 401 `unauthorized`. `/r/:code` stays public, and with no key configured nothing is required. `server.mjs` passes `process.env.API_KEY`.\n- **Error format:** every error now uses `{\"error\":{\"code\",\"message\"}}`. That covers the unknown-route 404, the 500 handler, and the errors from `create` and `get-link`. A new `sendError` helper in `http.mjs` does this, and `HttpError` now carries a message.\n- **Request ids:** every response has `x-request-id`. A valid incoming id (1–128 characters of `[A-Za-z0-9-]`) is echoed back, and anything else gets a generated UUID.\n- **Tests:** I updated the existing tests to the new error shape and added tests for the 401 cases, the error format, the 500 handler, and request-id echo and generation. `start()` in the test helper now accepts options.\n\nOne change you didn't ask for: `/r/<unknown code>` used to crash into a 500, and it now returns a 404 `not_found`. The spec says every error uses the new format, and a 500 there looked like a bug.",
+  "ttft_ms": 1362,
+  "type": "result",
+  "duration_ms": 59584,
+  "uuid": "4b4d964c-037d-4c5e-aee7-4dd7725ff2c8",
+  "ttft_stream_ms": 837,
+  "time_to_request_ms": 158,
+  "time_to_request_phases_ms": {
+    "other": 5,
+    "system_prompt": 14,
+    "resume_other": 0,
+    "process_user_input": 3,
+    "input_attachments": 12,
+    "input_hooks": 2,
+    "conversation_append": 1,
+    "transcript_persist": 52,
+    "tool_pool_refresh": 3,
+    "init_message": 7,
+    "init_frame_send": 3,
+    "engine_pickup": 1,
+    "loop_entry": 5,
+    "message_prep": 1,
+    "model_config_wait": 1,
+    "autocompact": 2,
+    "request_announcements": 11,
+    "query_setup": 1,
+    "model_gates": 10,
+    "tool_schema_build": 17,
+    "message_normalization": 1,
+    "client_creation": 3,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 25,
+  "time_to_request_cpu_ms": 328,
+  "time_to_request_major_faults": 12225,
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 7,
+    "cpu_ms": 0,
+    "major_faults": 1072,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 2,
+    "ambient_wait_ms": 7,
+    "render_ms": 1,
+    "producers": 42,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 5,
+    "placement_ms": 4,
+    "render_ms": 7,
+    "after_ms": 1,
+    "other_ms": 0,
+    "tools": 12,
+    "new_schemas": 12
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 1,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 12,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 1,
+    "headers_ms": 0,
+    "cache_break_record_ms": 0,
+    "plans_ms": 1,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 837,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2027-01-02T09:45:42.977Z"
+}

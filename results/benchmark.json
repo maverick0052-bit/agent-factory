@@ -1,1 +1,629 @@
-[]
+[
+  {
+    "spec": "S1",
+    "mode": "single",
+    "rep": 1,
+    "run_id": "20261209-103000-s1-single-1",
+    "model": "sonnet",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-103000-s1-single-1",
+    "base_commit": "53fa670183b36e5d07f960249c3736eeabc32017",
+    "started": "2026-12-09T10:30:00.873Z",
+    "wall_ms": 12899,
+    "cost_usd": 0.1654719,
+    "tokens": {
+      "in": 1257,
+      "out": 1562,
+      "cache_read": 127847,
+      "cache_create": 34290
+    },
+    "turns": 10,
+    "claude_error": false,
+    "verdict": null,
+    "fix_rounds": 0,
+    "internal_review": null,
+    "files_changed": [
+      "demo-app/src/routes/redirect.mjs",
+      "demo-app/test/links.test.mjs",
+      "runs/CURRENT"
+    ],
+    "diffstat": "3 files changed, 11 insertions(+)",
+    "own_tests": {
+      "exit": 0,
+      "pass": 7,
+      "fail": 0
+    },
+    "heldout": {
+      "exit": 0,
+      "pass": 3,
+      "fail": 0,
+      "total": 3,
+      "failed": []
+    },
+    "posthoc_review": {
+      "verdict": "approve",
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 1
+    },
+    "posthoc_review_cost_usd": 0.04027889999999999
+  },
+  {
+    "spec": "S1",
+    "mode": "factory",
+    "rep": 1,
+    "run_id": "20261209-103023-s1-factory-1",
+    "model": "sonnet",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-103023-s1-factory-1",
+    "base_commit": "85a03fc73b0bb8f98f762ccfa944e8880cef83f1",
+    "started": "2026-12-09T10:30:23.999Z",
+    "runner": {
+      "run_id": "20261209-103023-s1-factory-1",
+      "verdict": "READY",
+      "wall_s": 70,
+      "cost_usd": 0.30399698500000005,
+      "report": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-103023-s1-factory-1\\runs\\20261209-103023-s1-factory-1\\report.md",
+      "claude_exit": 0,
+      "timed_out": false
+    },
+    "wall_ms": 70200,
+    "cost_usd": 0.30399698500000005,
+    "tokens": {
+      "in": 68,
+      "out": 11157,
+      "cache_read": 724403,
+      "cache_create": 64349
+    },
+    "turns": 4,
+    "claude_error": false,
+    "verdict": "READY",
+    "fix_rounds": 0,
+    "internal_review": {
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 0
+    },
+    "tasks": 1,
+    "waves": [
+      [
+        "redirect-unknown-404"
+      ]
+    ],
+    "task_status": {
+      "redirect-unknown-404": "merged"
+    },
+    "agents": 4,
+    "files_changed": [
+      "demo-app/src/routes/redirect.mjs",
+      "demo-app/test/links.test.mjs"
+    ],
+    "diffstat": "2 files changed, 10 insertions(+)",
+    "own_tests": {
+      "exit": 0,
+      "pass": 7,
+      "fail": 0
+    },
+    "heldout": {
+      "exit": 0,
+      "pass": 3,
+      "fail": 0,
+      "total": 3,
+      "failed": []
+    },
+    "posthoc_review": {
+      "verdict": "approve",
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 0
+    },
+    "posthoc_review_cost_usd": 0.0251319
+  },
+  {
+    "spec": "S2",
+    "mode": "single",
+    "rep": 1,
+    "run_id": "20261209-103144-s2-single-1",
+    "model": "sonnet",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-103144-s2-single-1",
+    "base_commit": "51d677009f7574aedf9235756ad5377b15a79496",
+    "started": "2026-12-09T10:31:44.472Z",
+    "wall_ms": 29651,
+    "cost_usd": 0.1354562,
+    "tokens": {
+      "in": 1257,
+      "out": 4872,
+      "cache_read": 190397,
+      "cache_create": 16925
+    },
+    "turns": 16,
+    "claude_error": false,
+    "verdict": null,
+    "fix_rounds": 0,
+    "internal_review": null,
+    "files_changed": [
+      "demo-app/src/routes/delete.mjs",
+      "demo-app/src/routes/list.mjs",
+      "demo-app/src/routes/update.mjs",
+      "demo-app/test/manage.test.mjs",
+      "runs/CURRENT"
+    ],
+    "diffstat": "5 files changed, 123 insertions(+)",
+    "own_tests": {
+      "exit": 0,
+      "pass": 11,
+      "fail": 0
+    },
+    "heldout": {
+      "exit": 0,
+      "pass": 6,
+      "fail": 0,
+      "total": 6,
+      "failed": []
+    },
+    "posthoc_review": {
+      "verdict": "approve",
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 1
+    },
+    "posthoc_review_cost_usd": 0.059811699999999995
+  },
+  {
+    "spec": "S2",
+    "mode": "factory",
+    "rep": 1,
+    "run_id": "20261209-103231-s2-factory-1",
+    "model": "sonnet",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-103231-s2-factory-1",
+    "base_commit": "aac1ca4f1e7fbee388ef25d404bab9e00a36004c",
+    "started": "2026-12-09T10:32:31.664Z",
+    "runner": {
+      "run_id": "20261209-103231-s2-factory-1",
+      "verdict": "READY",
+      "wall_s": 135,
+      "cost_usd": 0.7576063150000001,
+      "report": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-103231-s2-factory-1\\runs\\20261209-103231-s2-factory-1\\report.md",
+      "claude_exit": 0,
+      "timed_out": false
+    },
+    "wall_ms": 134905,
+    "cost_usd": 0.7576063150000001,
+    "tokens": {
+      "in": 132,
+      "out": 37166,
+      "cache_read": 1360091,
+      "cache_create": 134411
+    },
+    "turns": 4,
+    "claude_error": false,
+    "verdict": "READY",
+    "fix_rounds": 0,
+    "internal_review": {
+      "blocker": 0,
+      "suggestion": 1,
+      "nit": 0
+    },
+    "tasks": 3,
+    "waves": [
+      [
+        "list-links",
+        "delete-link",
+        "update-link"
+      ]
+    ],
+    "task_status": {
+      "list-links": "merged",
+      "delete-link": "merged",
+      "update-link": "merged"
+    },
+    "agents": 11,
+    "files_changed": [
+      "demo-app/src/routes/delete-link.mjs",
+      "demo-app/src/routes/list-links.mjs",
+      "demo-app/src/routes/update-link.mjs",
+      "demo-app/test/delete-link.test.mjs",
+      "demo-app/test/list-links.test.mjs",
+      "demo-app/test/update-link.test.mjs"
+    ],
+    "diffstat": "6 files changed, 209 insertions(+)",
+    "own_tests": {
+      "exit": 0,
+      "pass": 21,
+      "fail": 0
+    },
+    "heldout": {
+      "exit": 0,
+      "pass": 6,
+      "fail": 0,
+      "total": 6,
+      "failed": []
+    },
+    "posthoc_review": {
+      "verdict": "approve",
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 1
+    },
+    "posthoc_review_cost_usd": 0.059703799999999994
+  },
+  {
+    "spec": "S3",
+    "mode": "single",
+    "rep": 1,
+    "run_id": "20261209-103500-s3-single-1",
+    "model": "sonnet",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-103500-s3-single-1",
+    "base_commit": "ffb3c5cdfdda418ee5c87dbde181ad658d30d70a",
+    "started": "2026-12-09T10:35:00.840Z",
+    "wall_ms": 27171,
+    "cost_usd": 0.12215100000000001,
+    "tokens": {
+      "in": 1256,
+      "out": 4479,
+      "cache_read": 155954,
+      "cache_create": 15448
+    },
+    "turns": 14,
+    "claude_error": false,
+    "verdict": null,
+    "fix_rounds": 0,
+    "internal_review": null,
+    "files_changed": [
+      "demo-app/src/db.mjs",
+      "demo-app/src/routes/redirect.mjs",
+      "demo-app/src/routes/stats.mjs",
+      "demo-app/test/stats.test.mjs",
+      "runs/CURRENT"
+    ],
+    "diffstat": "5 files changed, 97 insertions(+), 1 deletion(-)",
+    "own_tests": {
+      "exit": 0,
+      "pass": 12,
+      "fail": 0
+    },
+    "heldout": {
+      "exit": 0,
+      "pass": 6,
+      "fail": 0,
+      "total": 6,
+      "failed": []
+    },
+    "posthoc_review": {
+      "verdict": "approve",
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 2
+    },
+    "posthoc_review_cost_usd": 0.059354500000000004
+  },
+  {
+    "spec": "S3",
+    "mode": "factory",
+    "rep": 1,
+    "run_id": "20261209-103545-s3-factory-1",
+    "model": "sonnet",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-103545-s3-factory-1",
+    "base_commit": "641c6ff1469c076185b32a371433d927b3d2157a",
+    "started": "2026-12-09T10:35:45.470Z",
+    "runner": {
+      "run_id": "20261209-103545-s3-factory-1",
+      "verdict": "READY",
+      "wall_s": 98,
+      "cost_usd": 0.34539622500000006,
+      "report": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-103545-s3-factory-1\\runs\\20261209-103545-s3-factory-1\\report.md",
+      "claude_exit": 0,
+      "timed_out": false
+    },
+    "wall_ms": 97638,
+    "cost_usd": 0.34539622500000006,
+    "tokens": {
+      "in": 60,
+      "out": 16736,
+      "cache_read": 672879,
+      "cache_create": 64245
+    },
+    "turns": 4,
+    "claude_error": false,
+    "verdict": "READY",
+    "fix_rounds": 0,
+    "internal_review": {
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 2
+    },
+    "tasks": 1,
+    "waves": [
+      [
+        "click-stats"
+      ]
+    ],
+    "task_status": {
+      "click-stats": "merged"
+    },
+    "agents": 4,
+    "files_changed": [
+      "demo-app/src/db.mjs",
+      "demo-app/src/routes/redirect.mjs",
+      "demo-app/src/routes/stats.mjs",
+      "demo-app/test/stats.test.mjs"
+    ],
+    "diffstat": "4 files changed, 91 insertions(+)",
+    "own_tests": {
+      "exit": 0,
+      "pass": 12,
+      "fail": 0
+    },
+    "heldout": {
+      "exit": 0,
+      "pass": 6,
+      "fail": 0,
+      "total": 6,
+      "failed": []
+    },
+    "posthoc_review": {
+      "verdict": "approve",
+      "blocker": 0,
+      "suggestion": 1,
+      "nit": 1
+    },
+    "posthoc_review_cost_usd": 0.048254500000000006
+  },
+  {
+    "spec": "S4",
+    "mode": "single",
+    "rep": 1,
+    "run_id": "20261209-103737-s4-single-1",
+    "model": "sonnet",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-103737-s4-single-1",
+    "base_commit": "a29b1314b5bab3380b22eafa7b5b3368ec9e56fa",
+    "started": "2026-12-09T10:37:38.244Z",
+    "wall_ms": 51868,
+    "cost_usd": 0.20856339999999998,
+    "tokens": {
+      "in": 1261,
+      "out": 9592,
+      "cache_read": 234832,
+      "cache_create": 22297
+    },
+    "turns": 24,
+    "claude_error": false,
+    "verdict": null,
+    "fix_rounds": 0,
+    "internal_review": null,
+    "files_changed": [
+      "demo-app/src/app.mjs",
+      "demo-app/src/db.mjs",
+      "demo-app/src/routes/create.mjs",
+      "demo-app/src/routes/get-link.mjs",
+      "demo-app/src/routes/redirect.mjs",
+      "demo-app/src/validate.mjs",
+      "demo-app/test/expiry.test.mjs",
+      "demo-app/test/helpers.mjs",
+      "runs/CURRENT"
+    ],
+    "diffstat": "9 files changed, 124 insertions(+), 13 deletions(-)",
+    "own_tests": {
+      "exit": 0,
+      "pass": 11,
+      "fail": 0
+    },
+    "heldout": {
+      "exit": 0,
+      "pass": 6,
+      "fail": 0,
+      "total": 6,
+      "failed": []
+    },
+    "posthoc_review": {
+      "verdict": "approve",
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 2
+    },
+    "posthoc_review_cost_usd": 0.048511200000000004
+  },
+  {
+    "spec": "S4",
+    "mode": "factory",
+    "rep": 1,
+    "run_id": "20261209-103840-s4-factory-1",
+    "model": "sonnet",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-103840-s4-factory-1",
+    "base_commit": "df16d129937e500b7b14d76ad3cc32909cf149aa",
+    "started": "2026-12-09T10:38:40.336Z",
+    "runner": {
+      "run_id": "20261209-103840-s4-factory-1",
+      "verdict": "READY",
+      "wall_s": 160,
+      "cost_usd": 0.5775886400000001,
+      "report": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-103840-s4-factory-1\\runs\\20261209-103840-s4-factory-1\\report.md",
+      "claude_exit": 0,
+      "timed_out": false
+    },
+    "wall_ms": 160182,
+    "cost_usd": 0.5775886400000001,
+    "tokens": {
+      "in": 100,
+      "out": 29235,
+      "cache_read": 1193606,
+      "cache_create": 124897
+    },
+    "turns": 4,
+    "claude_error": false,
+    "verdict": "READY",
+    "fix_rounds": 1,
+    "internal_review": {
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 2
+    },
+    "tasks": 1,
+    "waves": [
+      [
+        "link-expiry"
+      ]
+    ],
+    "task_status": {
+      "link-expiry": "merged"
+    },
+    "agents": 7,
+    "files_changed": [
+      "demo-app/src/app.mjs",
+      "demo-app/src/db.mjs",
+      "demo-app/src/routes/create.mjs",
+      "demo-app/src/routes/get-link.mjs",
+      "demo-app/src/routes/redirect.mjs",
+      "demo-app/test/expiry.test.mjs",
+      "demo-app/test/helpers.mjs"
+    ],
+    "diffstat": "7 files changed, 169 insertions(+), 12 deletions(-)",
+    "own_tests": {
+      "exit": 0,
+      "pass": 15,
+      "fail": 0
+    },
+    "heldout": {
+      "exit": 0,
+      "pass": 6,
+      "fail": 0,
+      "total": 6,
+      "failed": []
+    },
+    "posthoc_review": {
+      "verdict": "approve",
+      "blocker": 0,
+      "suggestion": 1,
+      "nit": 1
+    },
+    "posthoc_review_cost_usd": 0.0550504
+  },
+  {
+    "spec": "S5",
+    "mode": "single",
+    "rep": 1,
+    "run_id": "20261209-104133-s5-single-1",
+    "model": "sonnet",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-104133-s5-single-1",
+    "base_commit": "44812ab7398d23fc6b6591731dd5b634ef5c3fba",
+    "started": "2026-12-09T10:41:33.344Z",
+    "wall_ms": 60711,
+    "cost_usd": 0.23802299999999998,
+    "tokens": {
+      "in": 1265,
+      "out": 10639,
+      "cache_read": 241824,
+      "cache_create": 26879
+    },
+    "turns": 28,
+    "claude_error": false,
+    "verdict": null,
+    "fix_rounds": 0,
+    "internal_review": null,
+    "files_changed": [
+      "demo-app/server.mjs",
+      "demo-app/src/app.mjs",
+      "demo-app/src/http.mjs",
+      "demo-app/src/routes/create.mjs",
+      "demo-app/src/routes/get-link.mjs",
+      "demo-app/src/routes/redirect.mjs",
+      "demo-app/test/helpers.mjs",
+      "demo-app/test/links.test.mjs",
+      "runs/CURRENT"
+    ],
+    "diffstat": "9 files changed, 115 insertions(+), 17 deletions(-)",
+    "own_tests": {
+      "exit": 0,
+      "pass": 10,
+      "fail": 0
+    },
+    "heldout": {
+      "exit": 0,
+      "pass": 4,
+      "fail": 0,
+      "total": 4,
+      "failed": []
+    },
+    "posthoc_review": {
+      "verdict": "approve",
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 2
+    },
+    "posthoc_review_cost_usd": 0.062045100000000006
+  },
+  {
+    "spec": "S5",
+    "mode": "factory",
+    "rep": 1,
+    "run_id": "20261209-104247-s5-factory-1",
+    "model": "sonnet",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-104247-s5-factory-1",
+    "base_commit": "766cd609a2ad0501fde2ec12ffc4ec5c849aaeaa",
+    "started": "2026-12-09T10:42:47.646Z",
+    "runner": {
+      "run_id": "20261209-104247-s5-factory-1",
+      "verdict": "READY",
+      "wall_s": 120,
+      "cost_usd": 0.43563427000000005,
+      "report": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\435406163587\\scratchpad\\bench\\20261209-104247-s5-factory-1\\runs\\20261209-104247-s5-factory-1\\report.md",
+      "claude_exit": 0,
+      "timed_out": false
+    },
+    "wall_ms": 119666,
+    "cost_usd": 0.43563427000000005,
+    "tokens": {
+      "in": 60,
+      "out": 22107,
+      "cache_read": 695889,
+      "cache_create": 84467
+    },
+    "turns": 4,
+    "claude_error": false,
+    "verdict": "READY",
+    "fix_rounds": 0,
+    "internal_review": {
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 2
+    },
+    "tasks": 1,
+    "waves": [
+      [
+        "auth-errors-requestid"
+      ]
+    ],
+    "task_status": {
+      "auth-errors-requestid": "merged"
+    },
+    "agents": 4,
+    "files_changed": [
+      "demo-app/server.mjs",
+      "demo-app/src/app.mjs",
+      "demo-app/src/http.mjs",
+      "demo-app/src/routes/create.mjs",
+      "demo-app/src/routes/get-link.mjs",
+      "demo-app/test/helpers.mjs",
+      "demo-app/test/links.test.mjs",
+      "demo-app/test/s5.test.mjs"
+    ],
+    "diffstat": "8 files changed, 144 insertions(+), 16 deletions(-)",
+    "own_tests": {
+      "exit": 0,
+      "pass": 16,
+      "fail": 0
+    },
+    "heldout": {
+      "exit": 0,
+      "pass": 4,
+      "fail": 0,
+      "total": 4,
+      "failed": []
+    },
+    "posthoc_review": {
+      "verdict": "approve",
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 2
+    },
+    "posthoc_review_cost_usd": 0.0645789
+  }
+]

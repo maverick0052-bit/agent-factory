@@ -1,0 +1,50 @@
+{
+  "run_id": "20261209-103231-s2-factory-1",
+  "spec": "specs/S2-link-management.md",
+  "spec_sha256": "cb6b69068c1efc0f40ae9f9d5bd1e190e6e8ee9ddc4ad71b6206a5454c6ba129",
+  "base_commit": "aac1ca4f1e7fbee388ef25d404bab9e00a36004c",
+  "branch": "main",
+  "headless": true,
+  "started": "2026-12-09T10:32:33.654Z",
+  "tasks": {
+    "list-links": {
+      "status": "merged",
+      "wave": 0,
+      "round": 0,
+      "asks": {
+        "0": 1
+      },
+      "base": "aac1ca4f1e7fbee388ef25d404bab9e00a36004c",
+      "branch": "factory/20261209-103231-s2-factory-1/list-links",
+      "worktree": "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/list-links"
+    },
+    "delete-link": {
+      "status": "merged",
+      "wave": 0,
+      "round": 0,
+      "asks": {
+        "0": 1
+      },
+      "base": "aac1ca4f1e7fbee388ef25d404bab9e00a36004c",
+      "branch": "factory/20261209-103231-s2-factory-1/delete-link",
+      "worktree": "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/delete-link"
+    },
+    "update-link": {
+      "status": "merged",
+      "wave": 0,
+      "round": 0,
+      "asks": {
+        "0": 1
+      },
+      "base": "aac1ca4f1e7fbee388ef25d404bab9e00a36004c",
+      "branch": "factory/20261209-103231-s2-factory-1/update-link",
+      "worktree": "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/update-link"
+    }
+  },
+  "final_suite": {
+    "exit_code": 0,
+    "pass": 21,
+    "fail": 0
+  },
+  "finished": "2026-12-09T10:34:44.142Z"
+}

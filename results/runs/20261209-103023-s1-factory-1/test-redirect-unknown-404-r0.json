@@ -1,0 +1,24 @@
+{
+  "task_id": "redirect-unknown-404",
+  "round": 0,
+  "status": "green",
+  "command": "node --test demo-app/test/links.test.mjs",
+  "exit_code": 0,
+  "duration_ms": 356,
+  "tests_total": 7,
+  "tests_pass": 7,
+  "tests_fail": 0,
+  "commit": "67735d7abb8b3bc15455c25d5d3ee0ff046fbf63",
+  "changed_files": [
+    "demo-app/src/routes/redirect.mjs",
+    "demo-app/test/links.test.mjs"
+  ],
+  "scope_violations": [],
+  "test_files_changed": true,
+  "suite": {
+    "exit_code": 0,
+    "pass": 7,
+    "fail": 0
+  },
+  "log_tail": ""
+}

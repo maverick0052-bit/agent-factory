@@ -1,0 +1,53 @@
+diff --git a/demo-app/src/routes/delete-link.mjs b/demo-app/src/routes/delete-link.mjs
+new file mode 100644
+index 0000000..a98d0e2
+--- /dev/null
++++ b/demo-app/src/routes/delete-link.mjs
+@@ -0,0 +1,12 @@
++import { json } from '../http.mjs';
++
++export default {
++  method: 'DELETE',
++  path: '/api/links/:code',
++  handler({ res, db, params }) {
++    const { changes } = db.prepare('DELETE FROM links WHERE code = ?').run(params.code);
++    if (changes === 0) return json(res, 404, { error: 'not_found' });
++    res.writeHead(204);
++    res.end();
++  },
++};
+diff --git a/demo-app/test/delete-link.test.mjs b/demo-app/test/delete-link.test.mjs
+new file mode 100644
+index 0000000..78e07f6
+--- /dev/null
++++ b/demo-app/test/delete-link.test.mjs
+@@ -0,0 +1,29 @@
++import { test, after } from 'node:test';
++import assert from 'node:assert/strict';
++import { start } from './helpers.mjs';
++
++const app = await start();
++after(app.close);
++
++const create = async url => (await (await app.api('/api/links', { method: 'POST', json: { url } })).json()).code;
++
++test('DELETE removes a link, leaves others, and repeats as 404', async () => {
++  const a = await create('https://example.com/a');
++  const b = await create('https://example.com/b');
++  const r = await app.api(`/api/links/${a}`, { method: 'DELETE' });
++  assert.equal(r.status, 204);
++  assert.equal(await r.text(), '');
++  const g = await app.api(`/api/links/${a}`);
++  assert.equal(g.status, 404);
++  assert.deepEqual(await g.json(), { error: 'not_found' });
++  assert.equal((await app.api(`/api/links/${b}`)).status, 200);
++  const again = await app.api(`/api/links/${a}`, { method: 'DELETE' });
++  assert.equal(again.status, 404);
++  assert.deepEqual(await again.json(), { error: 'not_found' });
++});
++
++test('DELETE unknown code returns 404', async () => {
++  const r = await app.api('/api/links/zzzzzz', { method: 'DELETE' });
++  assert.equal(r.status, 404);
++  assert.deepEqual(await r.json(), { error: 'not_found' });
++});

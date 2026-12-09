@@ -1,0 +1,34 @@
+diff --git a/demo-app/src/routes/redirect.mjs b/demo-app/src/routes/redirect.mjs
+index 63dcb1c..3937148 100644
+--- a/demo-app/src/routes/redirect.mjs
++++ b/demo-app/src/routes/redirect.mjs
+@@ -1,8 +1,11 @@
++import { json } from '../http.mjs';
++
+ export default {
+   method: 'GET',
+   path: '/r/:code',
+   handler({ res, db, params }) {
+     const row = db.prepare('SELECT url FROM links WHERE code = ?').get(params.code);
++    if (!row) return json(res, 404, { error: 'not_found' });
+     res.writeHead(302, { location: row.url });
+     res.end();
+   },
+diff --git a/demo-app/test/links.test.mjs b/demo-app/test/links.test.mjs
+index 8ac0933..4eb8b5f 100644
+--- a/demo-app/test/links.test.mjs
++++ b/demo-app/test/links.test.mjs
+@@ -44,6 +44,13 @@ test('GET /r/:code redirects to the long URL', async () => {
+   assert.equal(r.headers.get('location'), 'https://example.com/long');
+ });
+ 
++test('GET /r/:code with an unknown code is a JSON 404', async () => {
++  const r = await app.api('/r/zzzzzz');
++  assert.equal(r.status, 404);
++  assert.equal(r.headers.get('content-type'), 'application/json');
++  assert.deepEqual(await r.json(), { error: 'not_found' });
++});
++
+ test('unknown route is a JSON 404', async () => {
+   const r = await app.api('/nope');
+   assert.equal(r.status, 404);

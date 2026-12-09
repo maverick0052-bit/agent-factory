@@ -1,0 +1,24 @@
+{
+  "task_id": "delete-link",
+  "round": 0,
+  "status": "green",
+  "command": "node --test demo-app/test/delete-link.test.mjs",
+  "exit_code": 0,
+  "duration_ms": 342,
+  "tests_total": 2,
+  "tests_pass": 2,
+  "tests_fail": 0,
+  "commit": "4a3399b58decc6a53ced54fa2acf1e0cd0c3459b",
+  "changed_files": [
+    "demo-app/src/routes/delete-link.mjs",
+    "demo-app/test/delete-link.test.mjs"
+  ],
+  "scope_violations": [],
+  "test_files_changed": true,
+  "suite": {
+    "exit_code": 0,
+    "pass": 8,
+    "fail": 0
+  },
+  "log_tail": ""
+}

@@ -1,0 +1,66 @@
+{
+  "run_id": "20261209-104247-s5-factory-1",
+  "spec": "specs/S5-auth-errors-requestid.md",
+  "mode": "factory",
+  "verdict": "READY",
+  "base_commit": "766cd609a2ad0501fde2ec12ffc4ec5c849aaeaa",
+  "head_commit": "0869396e3c7fe121d153a25e692f3ce81176afe3",
+  "waves": [
+    [
+      "auth-errors-requestid"
+    ]
+  ],
+  "tasks": [
+    {
+      "id": "auth-errors-requestid",
+      "wave": 0,
+      "status": "merged",
+      "rounds": 0,
+      "review_issues": {
+        "blocker": 0,
+        "suggestion": 0,
+        "nit": 2
+      },
+      "tests": {
+        "pass": 10,
+        "fail": 0
+      },
+      "tokens": {
+        "in": 24,
+        "out": 14655,
+        "cache_read": 131993,
+        "cache_create": 51920
+      },
+      "agents": [
+        "factory-builder",
+        "factory-reviewer",
+        "factory-monitor"
+      ]
+    }
+  ],
+  "final_suite": {
+    "exit_code": 0,
+    "pass": 16,
+    "fail": 0
+  },
+  "totals": {
+    "wall_ms": 114812,
+    "tokens": {
+      "in": 60,
+      "out": 22107,
+      "cache_read": 695889,
+      "cache_create": 84467
+    },
+    "cost_usd": 0.43563427000000005,
+    "fix_rounds": 0,
+    "review_issues": {
+      "blocker": 0,
+      "suggestion": 0,
+      "nit": 2
+    },
+    "agents": 4
+  },
+  "escalations": [],
+  "untagged_tool_events": 12,
+  "bad_lines": 0
+}

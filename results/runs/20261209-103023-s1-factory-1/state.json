@@ -1,0 +1,28 @@
+{
+  "run_id": "20261209-103023-s1-factory-1",
+  "spec": "specs/S1-redirect-404.md",
+  "spec_sha256": "763b97f19097d9eecf654951f3ebbe8eb5ffe2c124f93c0bbd7f181a947912d9",
+  "base_commit": "85a03fc73b0bb8f98f762ccfa944e8880cef83f1",
+  "branch": "main",
+  "headless": true,
+  "started": "2026-12-09T10:30:26.132Z",
+  "tasks": {
+    "redirect-unknown-404": {
+      "status": "merged",
+      "wave": 0,
+      "round": 0,
+      "asks": {
+        "0": 1
+      },
+      "base": "85a03fc73b0bb8f98f762ccfa944e8880cef83f1",
+      "branch": "factory/20261209-103023-s1-factory-1/redirect-unknown-404",
+      "worktree": "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103023-s1-factory-1/.worktrees/20261209-103023-s1-factory-1/redirect-unknown-404"
+    }
+  },
+  "final_suite": {
+    "exit_code": 0,
+    "pass": 7,
+    "fail": 0
+  },
+  "finished": "2026-12-09T10:31:31.433Z"
+}

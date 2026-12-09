@@ -1,0 +1,14 @@
+✔ S4 expires_in sets expires_at; no expiry gives null (29.5551ms)
+✔ S4 invalid expires_in -> 400 (12.2117ms)
+✔ S4 before expiry works, at expiry 410 on both routes (5.751ms)
+✔ S4 links without expiry never expire (4.8051ms)
+✔ S4 createApp(db) without options still works (3.1671ms)
+✔ S4 opens a database created by the old version (10.2802ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.8435

@@ -1,0 +1,12 @@
+✔ S5 api key required on /api when configured (34.472ms)
+✔ S5 no apiKey option means no auth (11.2267ms)
+✔ S5 every error uses the new format (6.1033ms)
+✔ S5 x-request-id on every response, unique, echoed when valid (6.0399ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.7403

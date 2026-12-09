@@ -1,0 +1,245 @@
+diff --git a/demo-app/src/routes/delete-link.mjs b/demo-app/src/routes/delete-link.mjs
+new file mode 100644
+index 0000000..a98d0e2
+--- /dev/null
++++ b/demo-app/src/routes/delete-link.mjs
+@@ -0,0 +1,12 @@
++import { json } from '../http.mjs';
++
++export default {
++  method: 'DELETE',
++  path: '/api/links/:code',
++  handler({ res, db, params }) {
++    const { changes } = db.prepare('DELETE FROM links WHERE code = ?').run(params.code);
++    if (changes === 0) return json(res, 404, { error: 'not_found' });
++    res.writeHead(204);
++    res.end();
++  },
++};
+diff --git a/demo-app/src/routes/list-links.mjs b/demo-app/src/routes/list-links.mjs
+new file mode 100644
+index 0000000..3bef943
+--- /dev/null
++++ b/demo-app/src/routes/list-links.mjs
+@@ -0,0 +1,23 @@
++import { json } from '../http.mjs';
++
++export default {
++  method: 'GET',
++  path: '/api/links',
++  handler({ res, db, query }) {
++    let limit = 20;
++    if (query.has('limit')) {
++      const raw = query.get('limit');
++      limit = Number(raw);
++      if (!/^\d+$/.test(raw) || limit < 1 || limit > 100) return json(res, 400, { error: 'invalid_limit' });
++    }
++    let offset = 0;
++    if (query.has('offset')) {
++      const raw = query.get('offset');
++      if (!/^\d+$/.test(raw)) return json(res, 400, { error: 'invalid_offset' });
++      offset = Number(raw);
++    }
++    const rows = db.prepare('SELECT code, url, created_at FROM links ORDER BY rowid LIMIT ? OFFSET ?').all(limit, offset);
++    const total = Number(db.prepare('SELECT COUNT(*) AS n FROM links').get().n);
++    json(res, 200, { links: rows, total });
++  },
++};
+diff --git a/demo-app/src/routes/update-link.mjs b/demo-app/src/routes/update-link.mjs
+new file mode 100644
+index 0000000..8f3e483
+--- /dev/null
++++ b/demo-app/src/routes/update-link.mjs
+@@ -0,0 +1,14 @@
++import { json, readJson } from '../http.mjs';
++import { isValidUrl } from '../validate.mjs';
++
++export default {
++  method: 'PATCH',
++  path: '/api/links/:code',
++  async handler({ req, res, db, params }) {
++    const body = await readJson(req);
++    if (!isValidUrl(body?.url)) return json(res, 400, { error: 'invalid_url' });
++    const row = db.prepare('UPDATE links SET url = ? WHERE code = ? RETURNING code, url, created_at').get(body.url, params.code);
++    if (row === undefined) return json(res, 404, { error: 'not_found' });
++    json(res, 200, row);
++  },
++};
+diff --git a/demo-app/test/delete-link.test.mjs b/demo-app/test/delete-link.test.mjs
+new file mode 100644
+index 0000000..78e07f6
+--- /dev/null
++++ b/demo-app/test/delete-link.test.mjs
+@@ -0,0 +1,29 @@
++import { test, after } from 'node:test';
++import assert from 'node:assert/strict';
++import { start } from './helpers.mjs';
++
++const app = await start();
++after(app.close);
++
++const create = async url => (await (await app.api('/api/links', { method: 'POST', json: { url } })).json()).code;
++
++test('DELETE removes a link, leaves others, and repeats as 404', async () => {
++  const a = await create('https://example.com/a');
++  const b = await create('https://example.com/b');
++  const r = await app.api(`/api/links/${a}`, { method: 'DELETE' });
++  assert.equal(r.status, 204);
++  assert.equal(await r.text(), '');
++  const g = await app.api(`/api/links/${a}`);
++  assert.equal(g.status, 404);
++  assert.deepEqual(await g.json(), { error: 'not_found' });
++  assert.equal((await app.api(`/api/links/${b}`)).status, 200);
++  const again = await app.api(`/api/links/${a}`, { method: 'DELETE' });
++  assert.equal(again.status, 404);
++  assert.deepEqual(await again.json(), { error: 'not_found' });
++});
++
++test('DELETE unknown code returns 404', async () => {
++  const r = await app.api('/api/links/zzzzzz', { method: 'DELETE' });
++  assert.equal(r.status, 404);
++  assert.deepEqual(await r.json(), { error: 'not_found' });
++});
+diff --git a/demo-app/test/list-links.test.mjs b/demo-app/test/list-links.test.mjs
+new file mode 100644
+index 0000000..c404e63
+--- /dev/null
++++ b/demo-app/test/list-links.test.mjs
+@@ -0,0 +1,70 @@
++import { test, after } from 'node:test';
++import assert from 'node:assert/strict';
++import { start } from './helpers.mjs';
++
++const app = await start();
++after(app.close);
++
++test('empty database returns no links', async () => {
++  const r = await app.api('/api/links');
++  assert.equal(r.status, 200);
++  assert.deepEqual(await r.json(), { links: [], total: 0 });
++});
++
++const urls = ['https://example.com/a', 'https://example.com/b', 'https://example.com/c'];
++const created = [];
++test('lists links in creation order', async () => {
++  for (const url of urls) {
++    created.push(await (await app.api('/api/links', { method: 'POST', json: { url } })).json());
++  }
++  const r = await app.api('/api/links');
++  assert.equal(r.status, 200);
++  const b = await r.json();
++  assert.equal(b.total, 3);
++  assert.deepEqual(b.links.map(l => l.code), created.map(l => l.code));
++  assert.deepEqual(b.links.map(l => l.url), urls);
++  for (const l of b.links) assert.deepEqual(Object.keys(l).sort(), ['code', 'created_at', 'url']);
++});
++
++test('limit and offset paginate', async () => {
++  let b = await (await app.api('/api/links?limit=2&offset=1')).json();
++  assert.deepEqual(b.links.map(l => l.url), urls.slice(1));
++  assert.equal(b.total, 3);
++  b = await (await app.api('/api/links?limit=1')).json();
++  assert.deepEqual(b.links.map(l => l.url), [urls[0]]);
++  assert.equal(b.total, 3);
++});
++
++test('boundary values are accepted', async () => {
++  for (const q of ['limit=100', 'limit=1', 'offset=0']) {
++    assert.equal((await app.api(`/api/links?${q}`)).status, 200, q);
++  }
++});
++
++test('invalid limit is rejected', async () => {
++  for (const v of ['0', '101', 'abc', '1.5', '']) {
++    const r = await app.api(`/api/links?limit=${v}`);
++    assert.equal(r.status, 400, v);
++    assert.deepEqual(await r.json(), { error: 'invalid_limit' });
++  }
++});
++
++test('invalid offset is rejected', async () => {
++  for (const v of ['-1', 'x', '1.5']) {
++    const r = await app.api(`/api/links?offset=${v}`);
++    assert.equal(r.status, 400, v);
++    assert.deepEqual(await r.json(), { error: 'invalid_offset' });
++  }
++});
++
++test('invalid limit is checked before offset', async () => {
++  const r = await app.api('/api/links?limit=abc&offset=x');
++  assert.equal(r.status, 400);
++  assert.deepEqual(await r.json(), { error: 'invalid_limit' });
++});
++
++test('offset past the end returns no links', async () => {
++  const r = await app.api('/api/links?offset=10');
++  assert.equal(r.status, 200);
++  assert.deepEqual(await r.json(), { links: [], total: 3 });
++});
+diff --git a/demo-app/test/update-link.test.mjs b/demo-app/test/update-link.test.mjs
+new file mode 100644
+index 0000000..37305c5
+--- /dev/null
++++ b/demo-app/test/update-link.test.mjs
+@@ -0,0 +1,61 @@
++import { test, after } from 'node:test';
++import assert from 'node:assert/strict';
++import { start } from './helpers.mjs';
++
++const app = await start();
++after(app.close);
++
++const create = async url => (await app.api('/api/links', { method: 'POST', json: { url } })).json();
++const patch = (code, opts) => app.api(`/api/links/${code}`, { method: 'PATCH', ...opts });
++const stored = async code => (await (await app.api(`/api/links/${code}`)).json()).url;
++
++test('PATCH updates the url and GET reflects it', async () => {
++  const created = await create('https://example.com/old');
++  const r = await patch(created.code, { json: { url: 'https://example.org/new' } });
++  assert.equal(r.status, 200);
++  assert.deepEqual(await r.json(), { code: created.code, url: 'https://example.org/new', created_at: created.created_at });
++  assert.equal(await stored(created.code), 'https://example.org/new');
++});
++
++test('PATCH with the same url returns 200 and the unchanged row', async () => {
++  const created = await create('https://example.com/same');
++  const r = await patch(created.code, { json: { url: 'https://example.com/same' } });
++  assert.equal(r.status, 200);
++  assert.deepEqual(await r.json(), { code: created.code, url: 'https://example.com/same', created_at: created.created_at });
++});
++
++test('PATCH rejects invalid bodies and leaves the url unchanged', async () => {
++  const created = await create('https://example.com/keep');
++  const bodies = [
++    { json: { url: 'ftp://x.org' } },
++    { json: { url: 'not a url' } },
++    { json: { url: 5 } },
++    { json: {} },
++    { body: 'null' },
++    { json: { url: 'https://example.com/' + 'a'.repeat(2049 - 'https://example.com/'.length) } },
++  ];
++  for (const opts of bodies) {
++    const r = await patch(created.code, opts);
++    assert.equal(r.status, 400, JSON.stringify(opts));
++    assert.deepEqual(await r.json(), { error: 'invalid_url' });
++  }
++  assert.equal(await stored(created.code), 'https://example.com/keep');
++});
++
++test('PATCH with non-JSON or empty body returns invalid_json', async () => {
++  const created = await create('https://example.com/j');
++  for (const body of ['{not json', '']) {
++    const r = await patch(created.code, { body });
++    assert.equal(r.status, 400, body);
++    assert.deepEqual(await r.json(), { error: 'invalid_json' });
++  }
++});
++
++test('PATCH unknown code returns 404, but invalid url wins over lookup', async () => {
++  const r = await patch('unknown', { json: { url: 'https://example.org/x' } });
++  assert.equal(r.status, 404);
++  assert.deepEqual(await r.json(), { error: 'not_found' });
++  const bad = await patch('unknown', { json: { url: 'nope' } });
++  assert.equal(bad.status, 400);
++  assert.deepEqual(await bad.json(), { error: 'invalid_url' });
++});

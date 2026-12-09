@@ -1,0 +1,11 @@
+✔ S1 unknown code -> 404 JSON not_found (23.5603ms)
+✔ S1 known code still redirects 302 (8.3317ms)
+✔ S1 server keeps working after unknown codes (6.7284ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.8876

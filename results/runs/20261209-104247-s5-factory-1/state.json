@@ -1,0 +1,28 @@
+{
+  "run_id": "20261209-104247-s5-factory-1",
+  "spec": "specs/S5-auth-errors-requestid.md",
+  "spec_sha256": "9abba3a80ae7c35ae593f5a5dca0b32a4d61085efd122aa7b6830ab59d22dff2",
+  "base_commit": "766cd609a2ad0501fde2ec12ffc4ec5c849aaeaa",
+  "branch": "main",
+  "headless": true,
+  "started": "2026-12-09T10:42:49.604Z",
+  "tasks": {
+    "auth-errors-requestid": {
+      "status": "merged",
+      "wave": 0,
+      "round": 0,
+      "asks": {
+        "0": 1
+      },
+      "base": "766cd609a2ad0501fde2ec12ffc4ec5c849aaeaa",
+      "branch": "factory/20261209-104247-s5-factory-1/auth-errors-requestid",
+      "worktree": "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-104247-s5-factory-1/.worktrees/20261209-104247-s5-factory-1/auth-errors-requestid"
+    }
+  },
+  "final_suite": {
+    "exit_code": 0,
+    "pass": 16,
+    "fail": 0
+  },
+  "finished": "2026-12-09T10:44:44.442Z"
+}

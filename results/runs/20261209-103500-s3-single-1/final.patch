@@ -1,0 +1,141 @@
+diff --git a/demo-app/src/db.mjs b/demo-app/src/db.mjs
+index f9158ed..80c8402 100644
+--- a/demo-app/src/db.mjs
++++ b/demo-app/src/db.mjs
+@@ -6,7 +6,13 @@ export function openDb(file = ':memory:') {
+   db.exec(`CREATE TABLE IF NOT EXISTS links (
+     code TEXT PRIMARY KEY,
+     url TEXT NOT NULL,
+-    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
++    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
++    clicks INTEGER NOT NULL DEFAULT 0,
++    last_clicked_at TEXT
+   )`);
++  // Databases created by older versions lack the click columns.
++  const cols = db.prepare('PRAGMA table_info(links)').all().map(c => c.name);
++  if (!cols.includes('clicks')) db.exec('ALTER TABLE links ADD COLUMN clicks INTEGER NOT NULL DEFAULT 0');
++  if (!cols.includes('last_clicked_at')) db.exec('ALTER TABLE links ADD COLUMN last_clicked_at TEXT');
+   return db;
+ }
+diff --git a/demo-app/src/routes/redirect.mjs b/demo-app/src/routes/redirect.mjs
+index 63dcb1c..ac69a62 100644
+--- a/demo-app/src/routes/redirect.mjs
++++ b/demo-app/src/routes/redirect.mjs
+@@ -1,8 +1,12 @@
++import { json } from '../http.mjs';
++
+ export default {
+   method: 'GET',
+   path: '/r/:code',
+   handler({ res, db, params }) {
+     const row = db.prepare('SELECT url FROM links WHERE code = ?').get(params.code);
++    if (!row) return json(res, 404, { error: 'not_found' });
++    db.prepare("UPDATE links SET clicks = clicks + 1, last_clicked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE code = ?").run(params.code);
+     res.writeHead(302, { location: row.url });
+     res.end();
+   },
+diff --git a/demo-app/src/routes/stats.mjs b/demo-app/src/routes/stats.mjs
+new file mode 100644
+index 0000000..93824ff
+--- /dev/null
++++ b/demo-app/src/routes/stats.mjs
+@@ -0,0 +1,11 @@
++import { json } from '../http.mjs';
++
++export default {
++  method: 'GET',
++  path: '/api/links/:code/stats',
++  handler({ res, db, params }) {
++    const row = db.prepare('SELECT code, clicks, last_clicked_at FROM links WHERE code = ?').get(params.code);
++    if (!row) return json(res, 404, { error: 'not_found' });
++    json(res, 200, { code: row.code, clicks: Number(row.clicks), last_clicked_at: row.last_clicked_at ?? null });
++  },
++};
+diff --git a/demo-app/test/stats.test.mjs b/demo-app/test/stats.test.mjs
+new file mode 100644
+index 0000000..1e3f452
+--- /dev/null
++++ b/demo-app/test/stats.test.mjs
+@@ -0,0 +1,74 @@
++import { test, after } from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import { DatabaseSync } from 'node:sqlite';
++import { start } from './helpers.mjs';
++import { openDb } from '../src/db.mjs';
++
++const app = await start();
++after(app.close);
++
++const create = async url => (await (await app.api('/api/links', { method: 'POST', json: { url } })).json()).code;
++
++test('stats for an unclicked link', async () => {
++  const code = await create('https://example.com/s0');
++  const r = await app.api(`/api/links/${code}/stats`);
++  assert.equal(r.status, 200);
++  assert.deepEqual(await r.json(), { code, clicks: 0, last_clicked_at: null });
++});
++
++test('redirects increment clicks and set last_clicked_at', async () => {
++  const code = await create('https://example.com/s1');
++  for (let i = 0; i < 3; i++) assert.equal((await app.api(`/r/${code}`)).status, 302);
++  const b = await (await app.api(`/api/links/${code}/stats`)).json();
++  assert.equal(b.code, code);
++  assert.equal(b.clicks, 3);
++  assert.match(b.last_clicked_at, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/);
++  assert.ok(!Number.isNaN(Date.parse(b.last_clicked_at)));
++});
++
++test('stats for unknown code is 404', async () => {
++  const r = await app.api('/api/links/zzzzzz/stats');
++  assert.equal(r.status, 404);
++  assert.deepEqual(await r.json(), { error: 'not_found' });
++});
++
++test('redirect for unknown code is 404 and counts nothing', async () => {
++  const r = await app.api('/r/zzzzzz');
++  assert.equal(r.status, 404);
++  assert.deepEqual(await r.json(), { error: 'not_found' });
++});
++
++test('GET /api/links/:code keeps its shape', async () => {
++  const code = await create('https://example.com/s2');
++  await app.api(`/r/${code}`);
++  const b = await (await app.api(`/api/links/${code}`)).json();
++  assert.deepEqual(Object.keys(b).sort(), ['code', 'created_at', 'url']);
++});
++
++test('openDb upgrades a database from the previous version', async () => {
++  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'stats-'));
++  const file = path.join(dir, 'old.db');
++  const old = new DatabaseSync(file);
++  old.exec(`CREATE TABLE links (code TEXT PRIMARY KEY, url TEXT NOT NULL,
++    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')))`);
++  old.prepare('INSERT INTO links (code, url) VALUES (?, ?)').run('old123', 'https://example.com/old');
++  old.close();
++
++  const db = openDb(file);
++  const old2 = openDb(file); // reopening an upgraded db must not fail
++  old2.close();
++  const s = await start(db);
++  try {
++    assert.deepEqual(await (await s.api('/api/links/old123/stats')).json(), { code: 'old123', clicks: 0, last_clicked_at: null });
++    assert.equal((await s.api('/r/old123')).status, 302);
++    assert.equal((await (await s.api('/api/links/old123/stats')).json()).clicks, 1);
++    assert.equal((await (await s.api('/api/links/old123')).json()).url, 'https://example.com/old');
++  } finally {
++    await s.close();
++    db.close();
++    fs.rmSync(dir, { recursive: true, force: true });
++  }
++});
+diff --git a/runs/CURRENT b/runs/CURRENT
+new file mode 100644
+index 0000000..5dfb56b
+--- /dev/null
++++ b/runs/CURRENT
+@@ -0,0 +1 @@
++20261209-103500-s3-single-1
+\ No newline at end of file

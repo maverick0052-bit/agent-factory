@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-factory dashboard</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1: #ffffff; --surface-0: #f6f6f4; --text-primary: #191919; --text-secondary: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10); --good-text: #006c10;
+    --planner: #f2a600; --builder: #257de0; --monitor: #00b894; --reviewer: #f47230;
+    --single: #6a4ce2; --factory: #ee7fac; --neutral: #9a9a9a;
+    --good: #0aac23; --serious: #f18a59; --critical: #dc3c3d;
+    --on-planner: #0b0b0b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1: #191919; --surface-0: #111111; --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10); --good-text: #53c556;
+      --planner: #d28e05; --builder: #338ced; --monitor: #00a888; --reviewer: #e76624;
+      --single: #9887ef; --factory: #e24d8b; --neutral: #6b6b6b; --on-planner: #0b0b0b;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919; --surface-0: #111111; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10); --good-text: #53c556;
+    --planner: #d28e05; --builder: #338ced; --monitor: #00a888; --reviewer: #e76624;
+    --single: #9887ef; --factory: #e24d8b; --neutral: #6b6b6b; --on-planner: #0b0b0b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root { background: var(--surface-0); color: var(--text-primary); min-height: 100vh;
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px; }
+  header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0; } h2 { font-size: 16px; margin: 0 0 4px; }
+  .sub { color: var(--text-secondary); font-size: 13px; }
+  .card { background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 18px 20px; margin-top: 18px; }
+  .controls { display: flex; gap: 12px; align-items: center; margin-left: auto; }
+  select, button { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--ring);
+    border-radius: 6px; padding: 5px 10px; }
+  button { cursor: pointer; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 14px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 12px 14px; }
+  .tile .k { color: var(--text-secondary); font-size: 12px; }
+  .tile .v { font-size: 22px; font-weight: 600; margin-top: 2px; }
+  .tile .d { color: var(--text-secondary); font-size: 12px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin: 8px 0 4px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  svg text { fill: var(--text-secondary); font-size: 11px; }
+  svg .lane { fill: var(--text-primary); font-size: 12px; }
+  .grid line { stroke: var(--grid); } .axis { stroke: var(--axis); }
+  .bar { stroke: var(--surface-1); stroke-width: 1; }
+  .barlabel { fill: #fff; font-size: 10.5px; pointer-events: none; }
+  .hit { fill: transparent; cursor: default; }
+  #tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--ring);
+    border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15); display: none; max-width: 340px; z-index: 9; white-space: pre-line; }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .charts { grid-template-columns: 1fr; } }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid); }
+  th { color: var(--text-secondary); font-weight: 500; }
+  td.n, th.n { text-align: right; }
+  details summary { cursor: pointer; color: var(--text-secondary); margin-top: 10px; }
+  .verdict { font-weight: 600; } .ok { color: var(--good-text); }
+  .note { color: var(--text-secondary); font-size: 12.5px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <h1>agent-factory</h1>
+    <span class="sub">plan → parallel builders in worktrees → tests → plan monitor + review → merge only green</span>
+    <div class="controls">
+      <label class="sub" for="run">Run</label> <select id="run"></select>
+      <button id="theme" type="button" aria-label="Toggle dark mode">Dark mode</button>
+    </div>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card" aria-labelledby="tl-h">
+    <h2 id="tl-h">Run timeline</h2>
+    <div class="sub" id="tl-sub"></div>
+    <div class="legend" id="tl-legend"></div>
+    <div id="timeline"></div>
+    <div class="note">Bars are subagents, from start to stop. Markers: ✓/✗ test result (tester script), review and monitor verdicts,
+      ⇢ merge into main. The grey bar is a single Claude agent doing the same spec, on the same time scale.</div>
+    <details><summary>Event table for this run</summary><div id="events"></div></details>
+  </section>
+
+  <section class="card" aria-labelledby="b-h">
+    <h2 id="b-h">Benchmark: single agent vs factory</h2>
+    <div class="sub">Same model (sonnet), same start commit, held-out tests neither mode saw. One run per spec.</div>
+    <div class="legend"><span><i style="background:var(--single)"></i>Single agent</span><span><i style="background:var(--factory)"></i>Factory</span></div>
+    <div class="charts"><div><div class="sub">Wall clock (s)</div><div id="c-wall"></div></div><div><div class="sub">Cost (USD, list price)</div><div id="c-cost"></div></div></div>
+    <div class="note">Label above each pair: factory ÷ single. Both modes passed 25/25 held-out tests.</div>
+    <details open><summary>Benchmark table</summary><div id="btable"></div></details>
+  </section>
+  <p class="sub" id="foot"></p>
+</div>
+<div id="tip" role="status"></div>
+</div>
+<script type="application/json" id="data">/*DATA*/null</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const css = v => getComputedStyle($('.viz-root')).getPropertyValue(v).trim();
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const k = n => n == null ? '–' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(n);
+const ROLE = { 'factory-planner': ['planner', 'Planner'], 'factory-builder': ['builder', 'Builder'], 'factory-monitor': ['monitor', 'Plan monitor'], 'factory-reviewer': ['reviewer', 'Reviewer'] };
+
+// Tooltip on any element with data-tip.
+const tip = $('#tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest?.('[data-tip]');
+  if (!t) { tip.style.display = 'none'; return; }
+  tip.textContent = t.getAttribute('data-tip'); tip.style.display = 'block';
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+});
+
+function niceStep(max, target = 7) { for (const s of [1, 2, 5, 10, 15, 20, 30, 60, 120, 300]) if (max / s <= target) return s; return 600; }
+
+function tiles(r) {
+  const b = r.bench || {}, s = r.single || {};
+  const t = [
+    ['Verdict', `<span class="verdict ${r.verdict === 'READY' ? 'ok' : ''}">${r.verdict === 'READY' ? '✓ ' : ''}${esc(r.verdict)}</span>`, esc(r.spec)],
+    ['Held-out tests', b.heldout ? `${b.heldout.pass}/${b.heldout.total}` : '–', s.heldout ? `single agent: ${s.heldout.pass}/${s.heldout.total}` : ''],
+    ['Wall clock', b.wall_ms ? Math.round(b.wall_ms / 1000) + ' s' : Math.round(r.end) + ' s', s.wall_ms ? `single: ${Math.round(s.wall_ms / 1000)} s (×${(b.wall_ms / s.wall_ms).toFixed(1)})` : ''],
+    ['Cost', b.cost_usd != null ? '$' + b.cost_usd.toFixed(2) : '–', s.cost_usd != null ? `single: $${s.cost_usd.toFixed(2)} (×${(b.cost_usd / s.cost_usd).toFixed(1)})` : ''],
+    ['Subagents', r.agents.length, `${r.tasks.length} task(s) in ${r.waves.length} wave(s); max ${Math.max(0, ...r.waves.map(w => w.length))} in parallel`],
+    ['Fix rounds', r.totals?.fix_rounds ?? '–', `review blockers: ${r.totals?.review_issues?.blocker ?? '–'}`],
+    ['Output tokens', k(b.tokens?.out), `cache read ${k(b.tokens?.cache_read)}`],
+  ];
+  $('#tiles').innerHTML = t.map(([a, v, d]) => `<div class="tile"><div class="k">${a}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
+}
+
+function timeline(r) {
+  const host = $('#timeline'); host.innerHTML = '';
+  const W = Math.max(640, host.clientWidth), L = 190, R = 70, RH = 22, PAD = 6;
+  const tasks = r.waves.flat().length ? r.waves.flat() : [...new Set(r.agents.map(a => a.task).filter(Boolean))];
+  const rows = [{ key: 'plan', label: 'Planning', role: 'factory-planner' }];
+  for (const t of tasks) for (const [role, sub] of [['factory-builder', 'build'], ['factory-monitor', 'monitor'], ['factory-reviewer', 'review']])
+    rows.push({ key: t + '|' + role, label: sub === 'build' ? t : '', sublabel: sub, role, task: t });
+  const singleS = r.single?.wall_ms ? r.single.wall_ms / 1000 : null;
+  rows.push({ key: 'single', label: 'Single agent, same spec', single: true });
+  const maxT = Math.max(r.end, singleS || 0) * 1.03;
+  const x = t => L + (t / maxT) * (W - L - R);
+  const top = 22, H = top + rows.length * (RH + PAD) + 10;
+  const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Timeline of run ${r.id}` }, host);
+  const g = el('g', { class: 'grid' }, svg); const step = niceStep(maxT);
+  for (let t = 0; t <= maxT; t += step) { el('line', { x1: x(t), x2: x(t), y1: top - 4, y2: H - 6 }, g); el('text', { x: x(t), y: 12, 'text-anchor': 'middle' }, svg).textContent = t + ' s'; }
+  const rowY = {}; rows.forEach((row, i) => { rowY[row.key] = top + i * (RH + PAD); });
+  rows.forEach((row, i) => {
+    const y = rowY[row.key] + RH / 2 + 4;
+    if (row.label) el('text', { x: 8, y, class: 'lane' }, svg).textContent = row.label.length > 24 ? row.label.slice(0, 23) + '…' : row.label;
+    if (row.sublabel) el('text', { x: L - 8, y, 'text-anchor': 'end' }, svg).textContent = row.sublabel;
+    if (row.sublabel === 'build' && i > 1) el('line', { x1: 4, x2: W - 4, y1: rowY[row.key] - PAD / 2, y2: rowY[row.key] - PAD / 2, class: 'axis' }, svg);
+  });
+  const bar = (key, s, e, color, label, tipText, labelInk = '#fff') => {
+    const y = rowY[key]; if (y == null) return;
+    const w = Math.max(3, x(e) - x(s));
+    el('rect', { x: x(s), y, width: w, height: RH, rx: 4, fill: color, class: 'bar', 'data-tip': tipText }, svg);
+    if (w > label.length * 6.2 + 8) { const t = el('text', { x: x(s) + 6, y: y + RH / 2 + 4, class: 'barlabel' }, svg); t.textContent = label; t.style.fill = labelInk; }
+  };
+  for (const a of r.agents) {
+    const [cls, name] = ROLE[a.type] || ['builder', a.type];
+    const key = a.type === 'factory-planner' ? 'plan' : `${a.task}|${a.type}`;
+    const round = /r(\d+)$/.exec(a.desc || '')?.[1];
+    const label = cls === 'builder' ? (round ? `fix r${round}` : 'build') : cls === 'planner' ? 'plan' : cls;
+    const tok = a.tokens ? `\ntokens: in ${k(a.tokens.in)}, out ${k(a.tokens.out)}, cache read ${k(a.tokens.cache_read)}` : '';
+    bar(key, a.s, a.e, css('--' + cls), label, `${name}${a.task ? ' · ' + a.task : ''}${round ? ' · round ' + round : ''}\n${a.s.toFixed(1)} s → ${a.e.toFixed(1)} s (${(a.e - a.s).toFixed(1)} s)${tok}`, cls === 'planner' ? css('--on-planner') : '#fff');
+  }
+  if (singleS) bar('single', 0, singleS, css('--neutral'), `single agent · ${Math.round(singleS)} s`, `One Claude agent, same spec and model\n${Math.round(singleS)} s, $${r.single.cost_usd?.toFixed(2)}, held-out ${r.single.heldout?.pass}/${r.single.heldout?.total}`);
+  const mark = (key, t, ok, glyph, tipText, warn) => {
+    const y = rowY[key]; if (y == null) return;
+    const cx = Math.min(x(t), W - R + 30), cy = y + RH / 2;
+    el('circle', { cx, cy, r: 8, fill: ok ? css('--good') : warn ? css('--serious') : css('--critical'), stroke: css('--surface-1'), 'stroke-width': 2, 'data-tip': tipText }, svg);
+    const tx = el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', class: 'barlabel' }, svg); tx.textContent = glyph; tx.style.fontSize = '11px';
+  };
+  for (const p of r.planInvalid) mark('plan', p.t, false, '✗', `Plan rejected by lint\n${(p.errors || []).slice(0, 4).join('\n')}`);
+  for (const t of r.tests) mark(`${t.task}|factory-builder`, t.t, t.status === 'green', t.status === 'green' ? '✓' : '✗', `Tests round ${t.round}: ${t.status}\ntask test ${t.pass ?? '?'} pass, ${t.fail ?? '?'} fail`);
+  for (const v of r.verdicts) mark(`${v.task}|factory-${v.kind === 'review' ? 'reviewer' : 'monitor'}`, v.t, v.ok, v.ok ? '✓' : '!',
+    `${v.kind === 'review' ? 'Review' : 'Plan monitor'} round ${v.round}: ${v.label}\n${v.kind === 'review' ? v.n + ' issue(s) listed' : v.n + ' criteria not met'}`, !v.ok);
+  for (const m of r.merges) {
+    const y = rowY[`${m.task}|factory-builder`]; if (y == null) continue;
+    const t = el('text', { x: Math.min(x(m.t) + 4, W - 64), y: y + RH / 2 + 4, 'data-tip': m.ok ? 'Merged into main; full suite green' : 'Not merged' }, svg);
+    t.textContent = m.ok ? '⇢ merged' : '✗ not merged'; t.style.fill = m.ok ? css('--good-text') : css('--critical'); t.style.fontWeight = 600;
+  }
+  $('#tl-sub').textContent = `${r.id} · ${r.agents.length} subagents · ${Math.round(r.end)} s`;
+  $('#tl-legend').innerHTML = Object.values(ROLE).map(([c, n]) => `<span><i style="background:var(--${c})"></i>${n}</span>`).join('') + '<span><i style="background:var(--neutral)"></i>Single agent (reference)</span>';
+  $('#events').innerHTML = `<table><thead><tr><th class="n">t (s)</th><th>event</th><th>who</th><th>task</th><th>data</th></tr></thead><tbody>${
+    r.events.filter(e => e.event !== 'tool.call').map(e => `<tr><td class="n">${e.t.toFixed(1)}</td><td>${esc(e.event)}</td><td>${esc(e.who)}</td><td>${esc(e.task)}</td><td>${esc(e.detail)}</td></tr>`).join('')}</tbody></table>
+    <div class="note">${r.events.filter(e => e.event === 'tool.call').length} tool calls hidden (they are in events.jsonl).</div>`;
+}
+
+function grouped(host, metric, fmt) {
+  host.innerHTML = '';
+  const specs = [...new Set(D.bench.map(b => b.spec))].sort();
+  const val = (s, m) => metric(D.bench.find(b => b.spec === s && b.mode === m));
+  const W = Math.max(300, host.clientWidth), H = 220, L = 44, B = 26, T = 26;
+  const raw = Math.max(...specs.flatMap(s => [val(s, 'single'), val(s, 'factory')]));
+  const step = [0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find(s => raw / s <= 5) || 1000;
+  const max = Math.ceil(raw * 1.06 / step) * step;
+  const y = v => T + (H - T - B) * (1 - v / max);
+  const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Grouped bar chart, single vs factory per spec' }, host);
+  const g = el('g', { class: 'grid' }, svg);
+  for (let i = 0; i <= Math.round(max / step); i++) { const v = step * i; el('line', { x1: L, x2: W - 6, y1: y(v), y2: y(v) }, g); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, svg).textContent = fmt(v, true); }
+  const gw = (W - L - 10) / specs.length, bw = Math.min(26, gw / 3);
+  specs.forEach((s, i) => {
+    const cx = L + gw * i + gw / 2;
+    [['single', -1], ['factory', 1]].forEach(([m, side]) => {
+      const v = val(s, m), x0 = cx + (side < 0 ? -bw - 1 : 1), h = y(0) - y(v);
+      el('path', { d: `M${x0},${y(0)} v${-(h - 4)} q0,-4 4,-4 h${bw - 8} q4,0 4,4 v${h - 4} z`, fill: `var(--${m})`, 'data-tip': `${s} · ${m === 'single' ? 'single agent' : 'factory'}: ${fmt(v)}` }, svg);
+    });
+    const ratio = val(s, 'factory') / val(s, 'single');
+    el('text', { x: cx, y: y(Math.max(val(s, 'single'), val(s, 'factory'))) - 6, 'text-anchor': 'middle' }, svg).textContent = '×' + ratio.toFixed(1);
+    el('text', { x: cx, y: H - 8, 'text-anchor': 'middle', class: 'lane' }, svg).textContent = s;
+  });
+  el('line', { x1: L, x2: W - 6, y1: y(0), y2: y(0), class: 'axis' }, svg);
+}
+
+function benchTable() {
+  const rows = D.bench.slice().sort((a, b) => a.spec.localeCompare(b.spec) || a.mode.localeCompare(b.mode));
+  const ph = r => { const p = r.correction?.posthoc_review_corrected || r.posthoc_review; return p?.error ? 'n/a' : `${p.blocker}/${p.suggestion}/${p.nit}`; };
+  $('#btable').innerHTML = `<table><thead><tr><th>Spec</th><th>Mode</th><th class="n">Held-out</th><th class="n">Own tests</th><th>Verdict</th><th class="n">Fix rounds</th><th class="n">Post-hoc review B/S/N</th><th class="n">Wall</th><th class="n">Output tokens</th><th class="n">Cost</th></tr></thead><tbody>${
+    rows.map(r => `<tr><td>${r.spec}</td><td>${r.mode}</td><td class="n">${r.heldout?.pass}/${r.heldout?.total}</td><td class="n">${r.own_tests?.pass}</td><td>${r.verdict ?? '–'}</td><td class="n">${r.fix_rounds ?? 0}</td><td class="n">${ph(r)}</td><td class="n">${Math.round(r.wall_ms / 1000)} s</td><td class="n">${k(r.tokens?.out)}</td><td class="n">$${r.cost_usd?.toFixed(2)}</td></tr>`).join('')}</tbody></table>
+    <div class="note">Post-hoc review: the same factory-reviewer reviewed every final diff after the run. Single-agent rows use corrected counts (a harness file was in their diffs; see results/benchmark.md).</div>`;
+}
+
+const sel = $('#run');
+D.runs.forEach((r, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${(r.bench?.spec || r.id)} · ${r.verdict} · ${r.agents.length} agents`; sel.appendChild(o); });
+const s2 = D.runs.findIndex(r => r.bench?.spec === 'S2'); if (s2 >= 0) sel.value = s2;
+function render() {
+  const r = D.runs[+sel.value]; if (r) { tiles(r); timeline(r); }
+  if (D.bench.length) { grouped($('#c-wall'), b => b.wall_ms / 1000, (v, ax) => ax ? Math.round(v) : Math.round(v) + ' s'); grouped($('#c-cost'), b => b.cost_usd, (v, ax) => '$' + v.toFixed(2)); benchTable(); }
+  $('#foot').textContent = `Generated ${D.generated} by scripts/dashboard.mjs from runs/<id>/events.jsonl and results/benchmark.json.`;
+}
+sel.addEventListener('change', render);
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 120); });
+const theme = $('#theme');
+const isDark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const syncBtn = () => { theme.textContent = isDark() ? 'Light mode' : 'Dark mode'; };
+theme.addEventListener('click', () => { document.documentElement.dataset.theme = isDark() ? 'light' : 'dark'; syncBtn(); render(); });
+syncBtn(); render();
+</script>
+</body>
+</html>

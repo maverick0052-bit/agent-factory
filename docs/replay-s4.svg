@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="248" viewBox="0 0 960 248" role="img" aria-label="Animated replay of factory run 20261209-103840-s4-factory-1">
+<style>text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:#666}.h{font-size:15px;font-weight:600;fill:#191919}.s{font-size:11px}.lane{font-size:12px;fill:#191919}.b{font-size:10.5px}.m{font-size:11px;font-weight:600;fill:#006c10}</style>
+<rect width="960" height="248" rx="10" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
+<text x="20" y="28" class="h">/factory specs/S4-link-expiry.md: replay of a real run at 10x speed</text>
+<text x="20" y="46" class="s">20261209-103840-s4-factory-1 · 7 subagents · verdict READY · generated from events.jsonl by scripts/replay-svg.mjs</text>
+<line x1="200" x2="200" y1="78" y2="218" stroke="#e7e7e7"/><text x="200" y="74" text-anchor="middle" class="s">0 s</text>
+<line x1="285.61717137989194" x2="285.61717137989194" y1="78" y2="218" stroke="#e7e7e7"/><text x="285.61717137989194" y="74" text-anchor="middle" class="s">20 s</text>
+<line x1="371.2343427597839" x2="371.2343427597839" y1="78" y2="218" stroke="#e7e7e7"/><text x="371.2343427597839" y="74" text-anchor="middle" class="s">40 s</text>
+<line x1="456.8515141396758" x2="456.8515141396758" y1="78" y2="218" stroke="#e7e7e7"/><text x="456.8515141396758" y="74" text-anchor="middle" class="s">60 s</text>
+<line x1="542.4686855195678" x2="542.4686855195678" y1="78" y2="218" stroke="#e7e7e7"/><text x="542.4686855195678" y="74" text-anchor="middle" class="s">80 s</text>
+<line x1="628.0858568994597" x2="628.0858568994597" y1="78" y2="218" stroke="#e7e7e7"/><text x="628.0858568994597" y="74" text-anchor="middle" class="s">100 s</text>
+<line x1="713.7030282793517" x2="713.7030282793517" y1="78" y2="218" stroke="#e7e7e7"/><text x="713.7030282793517" y="74" text-anchor="middle" class="s">120 s</text>
+<line x1="799.3201996592436" x2="799.3201996592436" y1="78" y2="218" stroke="#e7e7e7"/><text x="799.3201996592436" y="74" text-anchor="middle" class="s">140 s</text>
+<text x="12" y="98" class="lane">Planning</text>
+<text x="12" y="124" class="lane">link-expiry</text>
+<text x="192" y="124" text-anchor="end" class="s">build</text>
+<text x="192" y="150" text-anchor="end" class="s">monitor</text>
+<text x="192" y="176" text-anchor="end" class="s">review</text>
+<text x="12" y="202" class="lane">Single agent, same spec</text>
+<rect x="211.01464909802309" y="84" width="0" height="20" rx="4" fill="#f2a600"><animate attributeName="width" dur="18.5732s" repeatCount="indefinite" calcMode="linear" values="0;0;142.75379070026287;142.75379070026287" keyTimes="0;0.0139;0.1934;1"/></rect>
+<text x="217.01464909802309" y="98" class="b" style="fill:#0b0b0b" opacity="0">planner<animate attributeName="opacity" dur="18.5732s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.0677"/></text>
+<rect x="371.39701538540567" y="110" width="0" height="20" rx="4" fill="#257de0"><animate attributeName="width" dur="18.5732s" repeatCount="indefinite" calcMode="linear" values="0;0;151.03725203126737;151.03725203126737" keyTimes="0;0.2156;0.4055;1"/></rect>
+<text x="377.39701538540567" y="124" class="b" style="fill:#fff" opacity="0">build<animate attributeName="opacity" dur="18.5732s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.2726"/></text>
+<rect x="542.8710862250533" y="136" width="0" height="20" rx="4" fill="#00b894"><animate attributeName="width" dur="18.5732s" repeatCount="indefinite" calcMode="linear" values="0;0;118.39142458411459;118.39142458411459" keyTimes="0;0.4312;0.5801;1"/></rect>
+<text x="548.8710862250533" y="150" class="b" style="fill:#fff" opacity="0">monitor<animate attributeName="opacity" dur="18.5732s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.4759"/></text>
+<rect x="551.6853740186132" y="162" width="0" height="20" rx="4" fill="#f47230"><animate attributeName="width" dur="18.5732s" repeatCount="indefinite" calcMode="linear" values="0;0;44.56801856180277;44.56801856180277" keyTimes="0;0.4423;0.4984;1"/></rect>
+<rect x="704.751753011584" y="110" width="0" height="20" rx="4" fill="#257de0"><animate attributeName="width" dur="18.5732s" repeatCount="indefinite" calcMode="linear" values="0;0;40.72380756684561;40.72380756684561" keyTimes="0;0.6348;0.6861;1"/></rect>
+<rect x="766.545946455021" y="136" width="0" height="20" rx="4" fill="#00b894"><animate attributeName="width" dur="18.5732s" repeatCount="indefinite" calcMode="linear" values="0;0;82.21816967611028;82.21816967611028" keyTimes="0;0.7126;0.8160;1"/></rect>
+<text x="772.545946455021" y="150" class="b" style="fill:#fff" opacity="0">monitor<animate attributeName="opacity" dur="18.5732s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.7436"/></text>
+<rect x="775.4372897028228" y="162" width="0" height="20" rx="4" fill="#f47230"><animate attributeName="width" dur="18.5732s" repeatCount="indefinite" calcMode="linear" values="0;0;43.83171088793563;43.83171088793563" keyTimes="0;0.7237;0.7789;1"/></rect>
+<rect x="200" y="188" width="0" height="20" rx="4" fill="#9a9a9a"><animate attributeName="width" dur="18.5732s" repeatCount="indefinite" calcMode="linear" values="0;0;222.0395722566118;222.0395722566118" keyTimes="0;0.0000;0.2793;1"/></rect>
+<text x="206" y="202" class="b" style="fill:#fff" opacity="0">single agent · 52 s<animate attributeName="opacity" dur="18.5732s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.0838"/></text>
+<g opacity="0"><circle cx="530.1697788508463" cy="120" r="8" fill="#0aac23" stroke="#fff" stroke-width="2"/><text x="530.1697788508463" y="124" text-anchor="middle" class="b" style="fill:#fff;font-weight:700">✓</text><animate attributeName="opacity" dur="18.5732s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.4153"/></g>
+<g opacity="0"><circle cx="753.4508000924665" cy="120" r="8" fill="#0aac23" stroke="#fff" stroke-width="2"/><text x="753.4508000924665" y="124" text-anchor="middle" class="b" style="fill:#fff;font-weight:700">✓</text><animate attributeName="opacity" dur="18.5732s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.6961"/></g>
+<g opacity="0"><circle cx="592.6703139581674" cy="172" r="8" fill="#0aac23" stroke="#fff" stroke-width="2"/><text x="592.6703139581674" y="176" text-anchor="middle" class="b" style="fill:#fff;font-weight:700">✓</text><animate attributeName="opacity" dur="18.5732s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.4939"/></g>
+<g opacity="0"><circle cx="815.5232493428881" cy="172" r="8" fill="#0aac23" stroke="#fff" stroke-width="2"/><text x="815.5232493428881" y="176" text-anchor="middle" class="b" style="fill:#fff;font-weight:700">✓</text><animate attributeName="opacity" dur="18.5732s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.7742"/></g>
+<g opacity="0"><circle cx="655.2136576511786" cy="146" r="8" fill="#f18a59" stroke="#fff" stroke-width="2"/><text x="655.2136576511786" y="150" text-anchor="middle" class="b" style="fill:#fff;font-weight:700">!</text><animate attributeName="opacity" dur="18.5732s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.5725"/></g>
+<g opacity="0"><circle cx="842.8993398916086" cy="146" r="8" fill="#0aac23" stroke="#fff" stroke-width="2"/><text x="842.8993398916086" y="150" text-anchor="middle" class="b" style="fill:#fff;font-weight:700">✓</text><animate attributeName="opacity" dur="18.5732s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.8086"/></g>
+<text x="864.5878474986944" y="124" class="m" opacity="0">⇢ merged<animate attributeName="opacity" dur="18.5732s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.8308"/></text>
+<line y1="80" y2="218" stroke="#191919" stroke-width="1.5" stroke-dasharray="3 3"><animate attributeName="x1" dur="18.5732s" repeatCount="indefinite" values="200;866.6666666666666;866.6666666666666" keyTimes="0;0.8385;1"/><animate attributeName="x2" dur="18.5732s" repeatCount="indefinite" values="200;866.6666666666666;866.6666666666666" keyTimes="0;0.8385;1"/></line>
+<rect x="20" y="228" width="10" height="10" rx="3" fill="#f2a600"/><text x="36" y="237" class="s">Planner</text>
+<rect x="150" y="228" width="10" height="10" rx="3" fill="#257de0"/><text x="166" y="237" class="s">Builder</text>
+<rect x="280" y="228" width="10" height="10" rx="3" fill="#00b894"/><text x="296" y="237" class="s">Plan monitor</text>
+<rect x="410" y="228" width="10" height="10" rx="3" fill="#f47230"/><text x="426" y="237" class="s">Reviewer</text>
+<rect x="540" y="228" width="10" height="10" rx="3" fill="#9a9a9a"/><text x="556" y="237" class="s">Single agent</text>
+<text x="940" y="237" text-anchor="end" class="s">✓ tests / verdict ok · ! gap found · ✗ rejected</text>
+</svg>

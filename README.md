@@ -9,6 +9,10 @@ and only branches that pass tests, the plan check and the review get merged. Not
 *Replay of a real run at 10x speed, generated from that run's `events.jsonl` with `scripts/replay-svg.mjs`. It is not a screen
 recording. The grey bar is a single Claude agent doing the same spec.*
 
+![Screen recording of an interactive /factory run on spec S2, 4x speed](docs/factory-run.gif)
+
+*Screen recording of a real interactive `/factory specs/S2-link-management.md` session, 4x speed (104 s run). Planner, then three builders in parallel, monitors and reviewers, three merges, verdict READY. Evidence: [results/interactive/](results/interactive/).*
+
 **Result, up front:** on the 5 benchmark specs the factory produced correct code every time (25/25 hidden tests), but so did one
 plain Claude agent. The factory was 3.2x slower and 2.8x more expensive. Details and reasons are in [Benchmark](#benchmark).
 
@@ -21,6 +25,8 @@ Requirements: Claude Code 2.1+, Node 22.5+ (uses the built-in `node:sqlite` and 
 git checkout -b try-factory
 claude
 > /factory specs/S2-link-management.md
+# without an allowlist Claude asks before each tool call; the recorded run passed
+# --allowedTools Agent Read Glob Grep "Edit(runs/**)" "Edit(.worktrees/**)" "Bash(node:*)" "Bash(cd:*)"
 
 # headless and reproducible: exit 0 = READY, 2 = ESCALATED, 1 = FAILED
 node scripts/run-factory.mjs specs/S2-link-management.md --model sonnet --budget 15
@@ -218,9 +224,18 @@ docs/DESIGN.md                  Stage 1 design (some choices changed: see DECISI
 DECISIONS.md                    every decision taken without the owner, with how to undo it
 ```
 
+## Interactive runs
+
+Two interactive `/factory` sessions on S2, each on a scratch branch from master b5b3aa0 (model sonnet):
+
+| Run | Wall | Builders | Fix rounds | Final suite | Verdict |
+|---|---|---|---|---|---|
+| [20261209-113948](results/interactive/20261209-113948-s2-link-management/report.md) | 143 s | 3 in parallel | 0 | 18 pass, 0 fail | READY |
+| [20261209-120426](results/interactive/20261209-120426-s2-link-management/report.md) (recorded) | 104 s | 3 in parallel | 0 | 20 pass, 0 fail | READY |
+
 ## Known limits
 
-- Only headless runs were benchmarked. The interactive `/factory` path uses the same command file, but no recorded run exists.
-- The replays are generated from real events. They are not screen recordings.
+- Only headless runs were benchmarked. The interactive path was run twice (S2, both READY; see above), not benchmarked.
+- The SVG replays are generated from real events. The GIF is the only screen recording.
 - One run per spec, one model, one small app. Treat the benchmark as an honest data point, not a general result.
 - Builders may run `node`, which could run git through a script. The `settings.json` deny rules cover only direct Bash git calls.

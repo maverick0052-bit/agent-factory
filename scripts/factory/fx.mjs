@@ -33,7 +33,8 @@ function start(args) {
   if (!spec || !fs.existsSync(path.join(ROOT, spec))) die(`spec not found: ${spec}`);
   const lock = path.join(ROOT, 'runs', 'LOCK');
   if (fs.existsSync(lock)) die(`another run holds runs/LOCK (${fs.readFileSync(lock, 'utf8').trim()}); finish it or delete the file`);
-  const dirty = git(['status', '--porcelain']).out;
+  // settings.local.json is rewritten by Claude Code itself ("always allow"), so it does not count as dirty.
+  const dirty = git(['status', '--porcelain', '--', '.', ':!.claude/settings.local.json']).out;
   if (dirty) die('main checkout has uncommitted changes; commit or stash them first', { dirty });
   const i = args.indexOf('--run-id');
   const slug = path.basename(spec, '.md').toLowerCase().replace(/[^a-z0-9]+/g, '-');

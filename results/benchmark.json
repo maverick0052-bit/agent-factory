@@ -45,7 +45,19 @@
       "suggestion": 0,
       "nit": 1
     },
-    "posthoc_review_cost_usd": 0.04027889999999999
+    "posthoc_review_cost_usd": 0.04027889999999999,
+    "correction": {
+      "reason": "harness bug: runs/CURRENT (1 line) was committed into the single-agent diff; .gitignore fixed afterwards",
+      "files_changed": 2,
+      "lines_added_minus": 1,
+      "posthoc_nits_about_harness_file": 1,
+      "posthoc_review_corrected": {
+        "verdict": "approve",
+        "blocker": 0,
+        "suggestion": 0,
+        "nit": 0
+      }
+    }
   },
   {
     "spec": "S1",
@@ -165,7 +177,19 @@
       "suggestion": 0,
       "nit": 1
     },
-    "posthoc_review_cost_usd": 0.059811699999999995
+    "posthoc_review_cost_usd": 0.059811699999999995,
+    "correction": {
+      "reason": "harness bug: runs/CURRENT (1 line) was committed into the single-agent diff; .gitignore fixed afterwards",
+      "files_changed": 4,
+      "lines_added_minus": 1,
+      "posthoc_nits_about_harness_file": 1,
+      "posthoc_review_corrected": {
+        "verdict": "approve",
+        "blocker": 0,
+        "suggestion": 0,
+        "nit": 0
+      }
+    }
   },
   {
     "spec": "S2",
@@ -293,7 +317,19 @@
       "suggestion": 0,
       "nit": 2
     },
-    "posthoc_review_cost_usd": 0.059354500000000004
+    "posthoc_review_cost_usd": 0.059354500000000004,
+    "correction": {
+      "reason": "harness bug: runs/CURRENT (1 line) was committed into the single-agent diff; .gitignore fixed afterwards",
+      "files_changed": 4,
+      "lines_added_minus": 1,
+      "posthoc_nits_about_harness_file": 1,
+      "posthoc_review_corrected": {
+        "verdict": "approve",
+        "blocker": 0,
+        "suggestion": 0,
+        "nit": 1
+      }
+    }
   },
   {
     "spec": "S3",
@@ -419,7 +455,19 @@
       "suggestion": 0,
       "nit": 2
     },
-    "posthoc_review_cost_usd": 0.048511200000000004
+    "posthoc_review_cost_usd": 0.048511200000000004,
+    "correction": {
+      "reason": "harness bug: runs/CURRENT (1 line) was committed into the single-agent diff; .gitignore fixed afterwards",
+      "files_changed": 8,
+      "lines_added_minus": 1,
+      "posthoc_nits_about_harness_file": 1,
+      "posthoc_review_corrected": {
+        "verdict": "approve",
+        "blocker": 0,
+        "suggestion": 0,
+        "nit": 1
+      }
+    }
   },
   {
     "spec": "S4",
@@ -548,7 +596,19 @@
       "suggestion": 0,
       "nit": 2
     },
-    "posthoc_review_cost_usd": 0.062045100000000006
+    "posthoc_review_cost_usd": 0.062045100000000006,
+    "correction": {
+      "reason": "harness bug: runs/CURRENT (1 line) was committed into the single-agent diff; .gitignore fixed afterwards",
+      "files_changed": 8,
+      "lines_added_minus": 1,
+      "posthoc_nits_about_harness_file": 1,
+      "posthoc_review_corrected": {
+        "verdict": "approve",
+        "blocker": 0,
+        "suggestion": 0,
+        "nit": 1
+      }
+    }
   },
   {
     "spec": "S5",

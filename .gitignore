@@ -1,5 +1,5 @@
 .worktrees/
-runs/*/
+runs/*
 !runs/.gitkeep
 node_modules/
 *.db

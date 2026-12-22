@@ -4,3 +4,10 @@ runs/*
 node_modules/
 *.db
 .claude/settings.local.json
+
+# Local working notes
+CLAUDE.md
+HANDOFF.md
+MORNING.md
+DECISIONS.md
+SETUP.md

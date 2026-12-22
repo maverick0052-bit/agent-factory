@@ -114,7 +114,7 @@
   "num_turns": 4,
   "subtype": "success",
   "api_error_status": null,
-  "result": "The factory run finished with verdict **READY**. The single task merged, and nothing escalated.\n\nReport: `C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-104247-s5-factory-1/runs/20261209-104247-s5-factory-1/report.md`\n\n- `auth-errors-requestid`: merged. It needed no fix rounds. The builder ran the whole `demo-app/test/` folder (16 tests, 0 failures). The monitor passed it with all acceptance criteria (AC1–AC11) met. The reviewer approved it with 0 blockers, 0 suggestions and 2 nits.\n\nI did not update a `HANDOFF.md`, since the orchestrator instructions say never to edit files.",
+  "result": "The factory run finished with verdict **READY**. The single task merged, and nothing escalated.\n\nReport: `C:/bench/20261209-104247-s5-factory-1/runs/20261209-104247-s5-factory-1/report.md`\n\n- `auth-errors-requestid`: merged. It needed no fix rounds. The builder ran the whole `demo-app/test/` folder (16 tests, 0 failures). The monitor passed it with all acceptance criteria (AC1–AC11) met. The reviewer approved it with 0 blockers, 0 suggestions and 2 nits.\n\nI did not update a `HANDOFF.md`, since the orchestrator instructions say never to edit files.",
   "ttft_ms": 2609,
   "type": "result",
   "duration_ms": 7921,

@@ -1,8 +1,8 @@
 # Task link-expiry: Add expiring links with injectable clock
 
-Worktree: C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103840-s4-factory-1/.worktrees/20261209-103840-s4-factory-1/link-expiry
-Every path in this task is relative to that worktree. Read, Edit and Write only under C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103840-s4-factory-1/.worktrees/20261209-103840-s4-factory-1/link-expiry/ using absolute paths.
-Run tests from the worktree, for example: cd "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103840-s4-factory-1/.worktrees/20261209-103840-s4-factory-1/link-expiry" && node --test demo-app/test/expiry.test.mjs
+Worktree: C:/bench/20261209-103840-s4-factory-1/.worktrees/20261209-103840-s4-factory-1/link-expiry
+Every path in this task is relative to that worktree. Read, Edit and Write only under C:/bench/20261209-103840-s4-factory-1/.worktrees/20261209-103840-s4-factory-1/link-expiry/ using absolute paths.
+Run tests from the worktree, for example: cd "C:/bench/20261209-103840-s4-factory-1/.worktrees/20261209-103840-s4-factory-1/link-expiry" && node --test demo-app/test/expiry.test.mjs
 
 ```json
 {

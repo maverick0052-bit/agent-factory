@@ -1,8 +1,8 @@
 # Task delete-link: Add DELETE /api/links/:code endpoint
 
-Worktree: C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/delete-link
-Every path in this task is relative to that worktree. Read, Edit and Write only under C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/delete-link/ using absolute paths.
-Run tests from the worktree, for example: cd "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/delete-link" && node --test demo-app/test/delete-link.test.mjs
+Worktree: C:/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/delete-link
+Every path in this task is relative to that worktree. Read, Edit and Write only under C:/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/delete-link/ using absolute paths.
+Run tests from the worktree, for example: cd "C:/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/delete-link" && node --test demo-app/test/delete-link.test.mjs
 
 ```json
 {

@@ -1,8 +1,8 @@
 # Task auth-errors-requestid: API key check, single error format, request ids
 
-Worktree: C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-104247-s5-factory-1/.worktrees/20261209-104247-s5-factory-1/auth-errors-requestid
-Every path in this task is relative to that worktree. Read, Edit and Write only under C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-104247-s5-factory-1/.worktrees/20261209-104247-s5-factory-1/auth-errors-requestid/ using absolute paths.
-Run tests from the worktree, for example: cd "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-104247-s5-factory-1/.worktrees/20261209-104247-s5-factory-1/auth-errors-requestid" && node --test demo-app/test/s5.test.mjs
+Worktree: C:/bench/20261209-104247-s5-factory-1/.worktrees/20261209-104247-s5-factory-1/auth-errors-requestid
+Every path in this task is relative to that worktree. Read, Edit and Write only under C:/bench/20261209-104247-s5-factory-1/.worktrees/20261209-104247-s5-factory-1/auth-errors-requestid/ using absolute paths.
+Run tests from the worktree, for example: cd "C:/bench/20261209-104247-s5-factory-1/.worktrees/20261209-104247-s5-factory-1/auth-errors-requestid" && node --test demo-app/test/s5.test.mjs
 
 ```json
 {

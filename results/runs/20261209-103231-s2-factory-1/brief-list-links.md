@@ -1,8 +1,8 @@
 # Task list-links: Add GET /api/links list endpoint
 
-Worktree: C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/list-links
-Every path in this task is relative to that worktree. Read, Edit and Write only under C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/list-links/ using absolute paths.
-Run tests from the worktree, for example: cd "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/list-links" && node --test demo-app/test/list-links.test.mjs
+Worktree: C:/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/list-links
+Every path in this task is relative to that worktree. Read, Edit and Write only under C:/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/list-links/ using absolute paths.
+Run tests from the worktree, for example: cd "C:/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/list-links" && node --test demo-app/test/list-links.test.mjs
 
 ```json
 {

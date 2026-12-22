@@ -114,7 +114,7 @@
   "num_turns": 4,
   "subtype": "success",
   "api_error_status": null,
-  "result": "Verdict: **READY**. Report: `C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103545-s3-factory-1/runs/20261209-103545-s3-factory-1/report.md`\n\n- **click-stats**: merged. The monitor passed all of AC1–AC7 and the reviewer approved with 0 blockers and 2 nits. The builder reported 12 of 12 tests passing in its worktree.\n\nI didn't update a HANDOFF.md, because as orchestrator I'm not supposed to edit files.",
+  "result": "Verdict: **READY**. Report: `C:/bench/20261209-103545-s3-factory-1/runs/20261209-103545-s3-factory-1/report.md`\n\n- **click-stats**: merged. The monitor passed all of AC1–AC7 and the reviewer approved with 0 blockers and 2 nits. The builder reported 12 of 12 tests passing in its worktree.\n\nI didn't update a HANDOFF.md, because as orchestrator I'm not supposed to edit files.",
   "ttft_ms": 1371,
   "type": "result",
   "duration_ms": 6749,

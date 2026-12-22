@@ -1,8 +1,8 @@
 # Task click-stats: Count redirect clicks and expose GET /api/links/:code/stats
 
-Worktree: C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103545-s3-factory-1/.worktrees/20261209-103545-s3-factory-1/click-stats
-Every path in this task is relative to that worktree. Read, Edit and Write only under C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103545-s3-factory-1/.worktrees/20261209-103545-s3-factory-1/click-stats/ using absolute paths.
-Run tests from the worktree, for example: cd "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103545-s3-factory-1/.worktrees/20261209-103545-s3-factory-1/click-stats" && node --test demo-app/test/stats.test.mjs
+Worktree: C:/bench/20261209-103545-s3-factory-1/.worktrees/20261209-103545-s3-factory-1/click-stats
+Every path in this task is relative to that worktree. Read, Edit and Write only under C:/bench/20261209-103545-s3-factory-1/.worktrees/20261209-103545-s3-factory-1/click-stats/ using absolute paths.
+Run tests from the worktree, for example: cd "C:/bench/20261209-103545-s3-factory-1/.worktrees/20261209-103545-s3-factory-1/click-stats" && node --test demo-app/test/stats.test.mjs
 
 ```json
 {

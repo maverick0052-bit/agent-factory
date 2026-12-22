@@ -114,7 +114,7 @@
   "num_turns": 4,
   "subtype": "success",
   "api_error_status": null,
-  "result": "Verdict: **READY**. Report: `C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103023-s1-factory-1/runs/20261209-103023-s1-factory-1/report.md`\n\n- `redirect-unknown-404`: merged. The monitor passed it and the reviewer approved it. `GET /r/:code` with an unknown code now returns a JSON 404 (`{ \"error\": \"not_found\" }`) instead of a 500.\n\nThe builder reported 7 of 7 tests passing and added one test for the unknown-code case. It couldn't run the scope check (AC4) itself, but the monitor marked AC1–AC5 as met. There were no escalations.",
+  "result": "Verdict: **READY**. Report: `C:/bench/20261209-103023-s1-factory-1/runs/20261209-103023-s1-factory-1/report.md`\n\n- `redirect-unknown-404`: merged. The monitor passed it and the reviewer approved it. `GET /r/:code` with an unknown code now returns a JSON 404 (`{ \"error\": \"not_found\" }`) instead of a 500.\n\nThe builder reported 7 of 7 tests passing and added one test for the unknown-code case. It couldn't run the scope check (AC4) itself, but the monitor marked AC1–AC5 as met. There were no escalations.",
   "ttft_ms": 992,
   "type": "result",
   "duration_ms": 6138,

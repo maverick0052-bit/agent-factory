@@ -114,7 +114,7 @@
   "num_turns": 4,
   "subtype": "success",
   "api_error_status": null,
-  "result": "Verdict: **READY**. Report: `C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/runs/20261209-103231-s2-factory-1/report.md`\n\n- **list-links**: merged\n- **delete-link**: merged\n- **update-link**: merged\n\nAll three tasks passed monitor and review in round 0. No escalations.\n\nThe list-links and delete-link builders said they couldn't run their tests, because Bash was denied. Only update-link's builder reported a passing test run.",
+  "result": "Verdict: **READY**. Report: `C:/bench/20261209-103231-s2-factory-1/runs/20261209-103231-s2-factory-1/report.md`\n\n- **list-links**: merged\n- **delete-link**: merged\n- **update-link**: merged\n\nAll three tasks passed monitor and review in round 0. No escalations.\n\nThe list-links and delete-link builders said they couldn't run their tests, because Bash was denied. Only update-link's builder reported a passing test run.",
   "ttft_ms": 1384,
   "type": "result",
   "duration_ms": 6760,

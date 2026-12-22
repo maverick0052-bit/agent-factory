@@ -1,8 +1,8 @@
 # Task redirect-unknown-404: Return JSON 404 for unknown short code on /r/:code
 
-Worktree: C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103023-s1-factory-1/.worktrees/20261209-103023-s1-factory-1/redirect-unknown-404
-Every path in this task is relative to that worktree. Read, Edit and Write only under C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103023-s1-factory-1/.worktrees/20261209-103023-s1-factory-1/redirect-unknown-404/ using absolute paths.
-Run tests from the worktree, for example: cd "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103023-s1-factory-1/.worktrees/20261209-103023-s1-factory-1/redirect-unknown-404" && node --test demo-app/test/links.test.mjs
+Worktree: C:/bench/20261209-103023-s1-factory-1/.worktrees/20261209-103023-s1-factory-1/redirect-unknown-404
+Every path in this task is relative to that worktree. Read, Edit and Write only under C:/bench/20261209-103023-s1-factory-1/.worktrees/20261209-103023-s1-factory-1/redirect-unknown-404/ using absolute paths.
+Run tests from the worktree, for example: cd "C:/bench/20261209-103023-s1-factory-1/.worktrees/20261209-103023-s1-factory-1/redirect-unknown-404" && node --test demo-app/test/links.test.mjs
 
 ```json
 {

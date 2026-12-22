@@ -114,7 +114,7 @@
   "num_turns": 4,
   "subtype": "success",
   "api_error_status": null,
-  "result": "Verdict: **READY**. The report is at `C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103840-s4-factory-1/runs/20261209-103840-s4-factory-1/report.md`.\n\n- **link-expiry**: merged. Round 0 got a monitor \"gap\" because no test covered the default clock. The fix round added one, and round 1 passed the monitor and reviewer. The suite passed 15 of 15 in the worktree.\n\nNothing escalated.",
+  "result": "Verdict: **READY**. The report is at `C:/bench/20261209-103840-s4-factory-1/runs/20261209-103840-s4-factory-1/report.md`.\n\n- **link-expiry**: merged. Round 0 got a monitor \"gap\" because no test covered the default clock. The fix round added one, and round 1 passed the monitor and reviewer. The suite passed 15 of 15 in the worktree.\n\nNothing escalated.",
   "ttft_ms": 1110,
   "type": "result",
   "duration_ms": 5997,

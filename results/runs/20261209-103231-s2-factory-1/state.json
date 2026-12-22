@@ -16,7 +16,7 @@
       },
       "base": "aac1ca4f1e7fbee388ef25d404bab9e00a36004c",
       "branch": "factory/20261209-103231-s2-factory-1/list-links",
-      "worktree": "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/list-links"
+      "worktree": "C:/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/list-links"
     },
     "delete-link": {
       "status": "merged",
@@ -27,7 +27,7 @@
       },
       "base": "aac1ca4f1e7fbee388ef25d404bab9e00a36004c",
       "branch": "factory/20261209-103231-s2-factory-1/delete-link",
-      "worktree": "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/delete-link"
+      "worktree": "C:/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/delete-link"
     },
     "update-link": {
       "status": "merged",
@@ -38,7 +38,7 @@
       },
       "base": "aac1ca4f1e7fbee388ef25d404bab9e00a36004c",
       "branch": "factory/20261209-103231-s2-factory-1/update-link",
-      "worktree": "C:/Users/user/AppData/Local/Temp/claude/s/435406163587/scratchpad/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/update-link"
+      "worktree": "C:/bench/20261209-103231-s2-factory-1/.worktrees/20261209-103231-s2-factory-1/update-link"
     }
   },
   "final_suite": {

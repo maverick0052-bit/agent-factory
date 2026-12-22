@@ -11,7 +11,7 @@ recording. The grey bar is a single Claude agent doing the same spec.*
 
 ![Screen recording of an interactive /factory run on spec S2, 4x speed](docs/factory-run.gif)
 
-*Screen recording of a real interactive `/factory specs/S2-link-management.md` session, 4x speed (104 s run). Planner, then three builders in parallel, monitors and reviewers, three merges, verdict READY. Evidence: [results/interactive/](results/interactive/).*
+*Screen recording of a real interactive `/factory specs/S2-link-management.md` session, 4x speed (104 s run). Planner, then three builders in parallel, monitors and reviewers, three merges, verdict READY.*
 
 **Result, up front:** on the 5 benchmark specs the factory produced correct code every time (25/25 hidden tests), but so did one
 plain Claude agent. The factory was 3.2x slower and 2.8x more expensive. Details and reasons are in [Benchmark](#benchmark).
@@ -39,7 +39,7 @@ node scripts/replay-svg.mjs results/runs/<run-id> --out docs/replay.svg
 node scripts/bench.mjs --specs S1,S2 --modes single,factory --rep 1 --work <empty dir outside the repo>
 
 # self-tests
-node --test test/factory/ demo-app/test/
+node --test test/factory/*.test.mjs demo-app/test/*.test.mjs
 ```
 
 ## Pipeline
@@ -75,8 +75,8 @@ flowchart LR
 | Reviewer | `.claude/agents/factory-reviewer.md` | Code Reviewer | sonnet | `runs/**` |
 | Tester, integrator, report | `scripts/factory/fx.mjs` | none: deterministic, no LLM | none | git, `runs/` |
 
-The original persona files are in `.claude/agents/`. Each factory agent is a short wrapper (25-35 lines) that quotes the persona's
-key rules and fixes its JSON output. This keeps every spawn small.
+The personas come from [agency-agents](https://github.com/msitarzewski/agency-agents). Each factory agent is a short wrapper
+(25-35 lines) that quotes the persona's key rules and fixes its JSON output. This keeps every spawn small.
 
 **Strict hand-offs.** Every hand-off is a file checked against a JSON schema in `schemas/`:
 plan, monitor result, review, test result and report. The plan lint also rejects:
@@ -108,7 +108,7 @@ Each spec was run twice: once by one Claude agent given only the spec, once by t
 - **Scoring:** hidden acceptance tests (`bench/heldout/`) that neither mode saw, added only after the run.
 - **Same post-hoc review:** the same reviewer agent reviewed both modes' final diffs.
 
-There was one run per spec, on 2026-12-09.
+There was one scored run per spec and mode, on 2026-12-09. Two earlier S1 factory runs, used to fix the harness, are not scored.
 
 | Spec | Size | Mode | Hidden tests | Own tests | Fix rounds | Post-hoc review B/S/N | Wall | Cost |
 |---|---|---|---|---|---|---|---|---|
@@ -206,7 +206,7 @@ Hover any bar for its tokens.
 
 ```
 .claude/commands/factory.md     orchestrator procedure (/factory)
-.claude/agents/factory-*.md     planner, builder, monitor, reviewer (+ the 8 original personas)
+.claude/agents/factory-*.md     planner, builder, monitor, reviewer
 .claude/hooks/log-event.mjs     events.jsonl logger
 .claude/settings.json           hooks + deny rules (git merge/reset/push, rm) for agents
 scripts/factory/fx.mjs          start, waves, wave, step (tester + gate), integrate, report, finish
@@ -220,18 +220,17 @@ demo-app/                       URL shortener: node:http + node:sqlite, zero dep
 specs/                          S1..S5 benchmark specs
 bench/heldout/                  hidden acceptance tests (never copied into a run workspace)
 results/                        benchmark.json, benchmark.md, runs/<run-id>/ evidence
-docs/DESIGN.md                  Stage 1 design (some choices changed: see DECISIONS.md)
-DECISIONS.md                    every decision taken without the owner, with how to undo it
+docs/                           screenshots, recording and replays used in this README
 ```
 
 ## Interactive runs
 
-Two interactive `/factory` sessions on S2, each on a scratch branch from master b5b3aa0 (model sonnet):
+Two interactive `/factory` sessions on S2, each on a scratch branch (model sonnet):
 
 | Run | Wall | Builders | Fix rounds | Final suite | Verdict |
 |---|---|---|---|---|---|
-| [20261209-113948](results/interactive/20261209-113948-s2-link-management/report.md) | 143 s | 3 in parallel | 0 | 18 pass, 0 fail | READY |
-| [20261209-120426](results/interactive/20261209-120426-s2-link-management/report.md) (recorded) | 104 s | 3 in parallel | 0 | 20 pass, 0 fail | READY |
+| 20261209-113948 | 143 s | 3 in parallel | 0 | 18 pass, 0 fail | READY |
+| 20261209-120426 (recorded) | 104 s | 3 in parallel | 0 | 20 pass, 0 fail | READY |
 
 ## Known limits
 
